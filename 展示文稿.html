@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拉勾网计算机岗位招聘数据分析 — 课堂展示</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   NEO-GRID BOLD · ANTHROPIC BRAND
+   1920×1080 Fixed Stage · 12×8 Grid
+   ═══════════════════════════════════════════ */
+:root {
+  --paper: #F5F4EF;
+  --bg: #ECECE8;
+  --ink: #0A0A0A;
+  --lemon: #E6FF3D;
+  --muted: #8A8A85;
+  --stage-bg: #1A1A1A;
+  --f-display: 'Space Grotesk', 'Noto Sans SC', sans-serif;
+  --f-mono: 'JetBrains Mono', monospace;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ─── viewport-base.css ─── */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg)}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--bg)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;visibility:hidden;opacity:0;pointer-events:none;background:var(--bg)}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+img,video,canvas,svg{max-width:100%;max-height:100%}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.2s!important}}
+@media print{html,body{width:1920px;height:auto;overflow:visible;background:#fff}.deck-viewport{position:static;overflow:visible;background:#fff}.deck-stage{position:static;width:auto;height:auto;transform:none!important;background:none}.slide{position:relative;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:1920px;height:1080px;break-after:page}.slide:last-child{break-after:auto}}
+
+/* ─── NEO-GRID FRAME ─── */
+.frame{position:absolute;inset:40px;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(8,1fr);gap:12px}
+.frame.g18{gap:18px}
+
+/* ─── PANELS ─── */
+.p{position:relative;overflow:hidden;background:var(--paper)}
+.pk{background:var(--ink);color:var(--paper)}
+.pl{background:var(--lemon);color:var(--ink)}
+.pg{background:var(--bg)}
+
+/* ─── GRID SPAN SHORTCUTS ─── */
+.c1{grid-column:1 / span 1}.c2{grid-column:2 / span 1}.c3{grid-column:3 / span 1}.c4{grid-column:4 / span 1}.c5{grid-column:5 / span 1}.c6{grid-column:6 / span 1}.c7{grid-column:7 / span 1}.c8{grid-column:8 / span 1}.c9{grid-column:9 / span 1}.c10{grid-column:10 / span 1}.c11{grid-column:11 / span 1}.c12{grid-column:12 / span 1}
+.s1{grid-row:1 / span 1}.s2{grid-row:2 / span 1}.s3{grid-row:3 / span 1}.s4{grid-row:4 / span 1}.s5{grid-row:5 / span 1}.s6{grid-row:6 / span 1}.s7{grid-row:7 / span 1}.s8{grid-row:8 / span 1}
+.s2r{grid-row:1 / span 2}.s3r{grid-row:1 / span 3}.s4r{grid-row:1 / span 4}.s5r{grid-row:1 / span 5}.s6r{grid-row:1 / span 6}.s8r{grid-row:1 / span 8}
+.c3s{grid-column:span 3}.c4s{grid-column:span 4}.c5s{grid-column:span 5}.c6s{grid-column:span 6}.c8s{grid-column:span 8}.c12s{grid-column:span 12}
+.s3s{grid-row:span 3}.s4s{grid-row:span 4}.s5s{grid-row:span 5}.s6s{grid-row:span 6}
+
+/* ─── TYPOGRAPHY ─── */
+.d{font-family:var(--f-display);font-weight:700;text-transform:uppercase;letter-spacing:-0.02em;line-height:0.92}
+.d88{font-family:var(--f-display);font-weight:700;font-size:88px;text-transform:uppercase;letter-spacing:-0.015em;line-height:0.95}
+.d132{font-family:var(--f-display);font-weight:700;font-size:132px;text-transform:uppercase;letter-spacing:-0.03em;line-height:0.88}
+.d56{font-family:var(--f-display);font-weight:700;font-size:56px;text-transform:uppercase;letter-spacing:-0.01em;line-height:1.0}
+.d44{font-family:var(--f-display);font-weight:700;font-size:44px;text-transform:uppercase;letter-spacing:-0.01em;line-height:1.0}
+.d320{font-family:var(--f-display);font-weight:700;font-size:280px;text-transform:uppercase;letter-spacing:-0.05em;line-height:0.82}
+.b{font-family:var(--f-display);font-weight:400;font-size:28px;line-height:1.35}
+.b24{font-family:var(--f-display);font-weight:400;font-size:24px;line-height:1.4}
+.b22{font-family:var(--f-display);font-weight:400;font-size:22px;line-height:1.45}
+.b20{font-family:var(--f-display);font-weight:400;font-size:20px;line-height:1.5}
+.lb{font-family:var(--f-mono);font-weight:400;font-size:24px;letter-spacing:0.08em;text-transform:uppercase}
+.lb16{font-family:var(--f-mono);font-weight:400;font-size:16px;letter-spacing:0.08em;text-transform:uppercase}
+.lb14{font-family:var(--f-mono);font-weight:400;font-size:14px;letter-spacing:0.12em;text-transform:uppercase}
+.lb12{font-family:var(--f-mono);font-weight:400;font-size:12px;letter-spacing:0.12em;text-transform:uppercase}
+mark{background:var(--lemon);color:var(--ink);padding:0 8px}
+em{font-style:normal;color:var(--lemon)}
+.stat156{font-family:var(--f-display);font-weight:700;font-size:156px;text-transform:uppercase;letter-spacing:-0.03em;line-height:0.9}
+.stat96{font-family:var(--f-display);font-weight:700;font-size:96px;text-transform:uppercase;letter-spacing:-0.03em;line-height:0.9}
+
+/* ─── PAD ─── */
+.p12{padding:12px}.p16{padding:16px}.p24{padding:24px}.p28{padding:28px}.p32{padding:32px}.p40{padding:40px}
+.pad-s{padding:24px 28px}.pad-m{padding:28px 32px}.pad-l{padding:36px 32px}.pad-xl{padding:40px 44px}
+
+/* ─── PAGE NUM ─── */
+.pn{position:absolute;left:0;bottom:0;background:var(--paper);color:var(--ink);padding:14px 22px;font-family:var(--f-mono);font-size:24px;font-weight:400;letter-spacing:0.04em;z-index:10}
+.pn.pk{background:var(--ink);color:var(--paper)}
+.pn.pl{background:var(--lemon);color:var(--ink)}
+
+/* ─── BLOCK MARK ─── */
+.bm{position:absolute;top:22px;right:22px;width:36px;height:36px;display:grid;grid-template-columns:1fr 1fr;gap:4px;z-index:10}
+.bm div{background:var(--ink)}
+.bm div:nth-child(2),.bm div:nth-child(3){background:transparent}
+.bm.pk div{background:var(--paper)}
+.bm.pk div:nth-child(2),.bm.pk div:nth-child(3){background:transparent}
+
+/* ─── TABLE CELL ─── */
+.tc{padding:18px 22px;border-bottom:1.5px solid var(--ink);border-right:1.5px solid var(--ink);font-size:24px;line-height:1.35;font-family:var(--f-display)}
+.tc:last-child{border-right:none}
+.th{background:var(--ink);color:var(--paper);font-family:var(--f-mono);font-size:14px;letter-spacing:0.12em;text-transform:uppercase;padding:14px 22px;border-bottom:1.5px solid var(--ink);border-right:1.5px solid var(--ink)}
+.th:last-child{border-right:none}
+
+/* ─── REVEAL ANIMATION ─── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.6s var(--ease),transform 0.6s var(--ease)}
+.slide.visible .reveal{opacity:1;transform:translateY(0)}
+.reveal:nth-child(1){transition-delay:0.05s}.reveal:nth-child(2){transition-delay:0.12s}.reveal:nth-child(3){transition-delay:0.19s}
+.reveal:nth-child(4){transition-delay:0.26s}.reveal:nth-child(5){transition-delay:0.33s}.reveal:nth-child(6){transition-delay:0.40s}
+.reveal:nth-child(7){transition-delay:0.47s}.reveal:nth-child(8){transition-delay:0.54s}
+
+/* ─── NAV DOTS ─── */
+.nav-dots{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:1000;display:flex;flex-direction:column;gap:8px}
+.nav-dot{width:10px;height:10px;border-radius:0;background:rgba(255,255,255,0.3);cursor:pointer;transition:background 0.3s}
+.nav-dot.active{background:var(--lemon)}
+.nav-info{position:fixed;right:20px;bottom:20px;z-index:1000;font-family:var(--f-mono);font-size:14px;color:rgba(255,255,255,0.5);letter-spacing:0.08em}
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+<main class="deck-stage" id="stage">
+
+<!-- ════════════════════════════════════════════
+     SLIDE 01 · COVER
+     ════════════════════════════════════════════ -->
+<section class="slide active">
+  <div class="framework">
+    <div class="p pk c12s s6r pad-xl reveal" style="grid-column:1/span 12;grid-row:1/span 4;display:flex;flex-direction:column;justify-content:flex-end">
+      <div class="lb14" style="color:var(--paper);opacity:0.6">PYTHON 程序设计 · 课程期末大实验</div>
+      <div class="d132" style="color:var(--paper);margin-top:8px">拉勾网<mark>计算机岗位</mark></div>
+      <div class="d88" style="color:var(--paper);margin-top:-8px">招聘数据分析系统</div>
+    </div>
+    <div class="p pl c6s s2r pad-m reveal" style="grid-column:1/span 6;grid-row:5/span 2;display:flex;align-items:center">
+      <div class="b24" style="color:var(--ink)">1,810 条真实数据 &nbsp;·&nbsp; 84 座城市 &nbsp;·&nbsp; 1,316 家企业</div>
+    </div>
+    <div class="p c3s s2r pad-m reveal" style="grid-column:7/span 3;grid-row:5/span 2;display:flex;flex-direction:column;justify-content:center">
+      <div class="stat96" style="color:var(--ink)">2,302</div>
+      <div class="lb14" style="color:var(--ink);opacity:0.6">原始采集条数</div>
+    </div>
+    <div class="p pk c3s s2r pad-m reveal" style="grid-column:10/span 3;grid-row:5/span 2;display:flex;flex-direction:column;justify-content:center">
+      <div class="stat96" style="color:var(--paper)">1,810</div>
+      <div class="lb14" style="color:var(--paper);opacity:0.6">清洗后有效</div>
+    </div>
+    <div class="p c12s s2r pad-m reveal" style="grid-column:1/span 12;grid-row:7/span 2;display:flex;align-items:center;justify-content:space-between">
+      <div class="b20" style="color:var(--ink)">2026年6月 · 数据来源：拉勾网公开招聘信息 · 仅供学术用途</div>
+      <div class="lb14" style="color:var(--ink);opacity:0.6">平均月薪 ¥20,939 · 中位数 ¥16,000</div>
+    </div>
+  </div>
+  <div class="bm pk" style="top:62px;right:62px"></div>
+  <div class="pn pk">01 / 25</div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SLIDE 02 · 立项背景（一）
+     ════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="frame">
+    <div class="p pl c12s s1 pad-m reveal" style="grid-column:1/span 12;display:flex;align-items:center;gap:20px">
+      <div class="lb" style="color:var(--ink)">01</div>
+      <div class="d56" style="color:var(--ink)">立项背景与选题理由</div>
+    </div>
+    <div class="p c4s s3r pad-m reveal" style="grid-column:1/span 4;grid-row:2/span 3">
+      <div class="lb16" style="color:var(--ink);opacity:0.5;margin-bottom:8px">为什么选择拉勾网</div>
+      <div class="d44" style="color:var(--ink);margin-bottom:16px">行业聚焦</div>
+      <div class="b20" style="color:var(--ink)">超过 95% 的岗位属于计算机<span style="color:var(--ink);font-weight:700">/</span>互联网行业，数据噪音极低。相比于智联招聘、前程无忧等综合性平台，拉勾网的岗位数据更加纯粹和专业，非常适合计算机学科的数据分析研究。</div>
+    </div>
+    <div class="p c4s s3r pad-m reveal" style="grid-column:5/span 4;grid-row:2/span 3">
+      <div class="lb16" style="color:var(--ink);opacity:0.5;margin-bottom:8px">数据特点</div>
+      <div class="d44" style="color:var(--ink);margin-bottom:16px">信息价值高</div>
+      <div class="b20" style="color:var(--ink)">两个核心优势：<br>① <b>技术标签丰富</b> — 岗位描述中含大量可提取的技术关键词（Python、Java、Spring、Docker 等）<br>② <b>薪资信息透明</b> — 大多数岗位直接标注薪资范围，无需估算，便于量化分析</div>
+    </div>
+    <div class="p pk c4s s3r pad-m reveal" style="grid-column:9/span 4;grid-row:2/span 3">
+      <div class="lb16" style="color:var(--paper);opacity:0.5;margin-bottom:8px">技术挑战</div>
+      <div class="d44" style="color:var(--paper);margin-bottom:16px">反爬壁垒</div>
+      <div class="b20" style="color:var(--paper)">拉勾网部署了 <b>Cloudflare</b> + <b>阿里云 WAF</b> 双重验证机制。这使得本项目不仅是一次数据分析实践，更是一次真实的 Web 安全对抗学习——理解 TLS 指纹、Cookie 完整性、WAF 行为检测等现代反爬技术。</div>
+    </div>
+    <div class="p c6s s3r pad-m reveal" style="grid-column:1/span 6;grid-row:5/span 3">
+      <div class="lb14" style="color:var(--ink);opacity:0.5;margin-bottom:8px">选题三重价值</div>
+      <div class="d44" style="color:var(--ink);margin-bottom:8px">技术 · 信息 · 学习</div>
+      <div class="b20" style="color:var(--ink)"><b>技术价值</b>：覆盖 Python 爬虫 → 数据处理 → 统计分析 → 数据可视化全链路<br><b>信息价值</b>：分析结论对计算机专业学生的就业方向选择有直接参考意义<br><b>学习价值</b>：真实 WAF 对抗为理解现代 Web 安全机制提供实践案例</div>
+    </div>
+    <div class="p pl c6s s3r pad-m reveal" style="grid-column:7/span 6;grid-row:5/span 3">
+      <div class="lb14" style="color:var(--ink);opacity:0.6;margin-bottom:8px">预期目标</div>
+      <div class="d44" style="color:var(--ink);margin-bottom:8px">8 大分类 · 48+ 子方向</div>
+      <div class="b20" style="color:var(--ink)">爬取拉勾网计算机相关岗位的最新招聘数据，覆盖后端开发、前端移动、测试、运维、人工智能、数据、技术项目管理、高端技术职位共 <b>8 大技术分类</b>，每个分类下设 4-10 个搜索关键词，完成数据清洗、多维度统计分析和交互式可视化报告。</div>
+    </div>
+  </div>
+  <div class="pn">02 / 25</div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SLIDE 03 · 技术栈总览
+     ════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="frame">
+    <div class="p pl c12s s1 pad-m reveal" style="grid-column:1/span 12;display:flex;align-items:center;gap:20px">
+      <div class="lb" style="color:var(--ink)">02</div>
+      <div class="d56" style="color:var(--ink)">核心技术栈</div>
+    </div>
+    <div class="p c3s s3r pad-s reveal" style="grid-column:1/span 3;grid-row:2/span 3">
+      <div class="lb16" style="color:var(--ink);opacity:0.5;margin-bottom:4px">01</div>
+      <div class="d44" style="color:var(--ink);margin-bottom:8px;font-size:36px">数据采集</div>
+      <div class="b20" style="color:var(--ink)">Python + Selenium + Chrome<br>真浏览器绕过 WAF<br>execute_script 调 API</div>
+    </div>
+    <div class="p c3s s3r pad-s reveal" style="grid-column:4/span 3;grid-row:2/span 3">
+      <div class="lb16" style="color:var(--ink);opacity:0.5;margin-bottom:4px">02</div>
+      <div class="d44" style="color:var(--ink);margin-bottom:8px;font-size:36px">数据清洗</div>
+      <div class="b20" style="color:var(--ink)">Python + pandas + re<br>薪资解析 (7种格式)<br>城市标准化 · 去重</div>
+    </div>
+    <div class="p c3s s3r pad-s reveal" style="grid-column:7/span 3;grid-row:2/span 3">
+      <div class="lb16" style="color:var(--ink);opacity:0.5;margin-bottom:4px">03</div>
+      <div class="d44" style="color:var(--ink);margin-bottom:8px;font-size:36px">关键词提取</div>
+      <div class="b20" style="color:var(--ink)">Python + jieba<br>中文分词<br>自定义词典 · 精确匹配</div>
+    </div>
+    <div class="p pk c3s s3r pad-s reveal" style="grid-column:10/span 3;grid-row:2/span 3">
+      <div class="lb16" style="color:var(--paper);opacity:0.5;margin-bottom:4px">04</div>
+      <div class="d44" style="color:var(--paper);margin-bottom:8px;font-size:36px">统计分析</div>
+      <div class="b20" style="color:var(--paper)">Python + pandas + numpy<br>分组均值 · 中位数<br>分位数 · 交叉分析</div>
+    </div>
+    <div class="p c4s s3r pad-s reveal" style="grid-column:1/span 4;grid-row:5/span 3">
+      <div class="lb16" style="color:var(--ink);opacity:0.5;margin-bottom:4px">05</div>
+      <div class="d44" style="color:var(--ink);margin-bottom:8px;font-size:36px">数据输出</div>
+      <div class="b20" style="color:var(--ink)">Python + json + csv<br>生成 JSON 图表数据<br>CSV 数据集</div>
+    </div>
+    <div class="p pl c4s s3r pad-s reveal" style="grid-column:5/span 4;grid-row:5/span 3">
+      <div class="lb16" style="color:var(--ink);opacity:0.6;margin-bottom:4px">06</div>
+      <div class="d44" style="color:var(--ink);margin-bottom:8px;font-size:36px">可视化</div>
+      <div class="b20" style="color:var(--ink)">ECharts + HTML/CSS<br>13 个交互图表<br>任务控制中心风格</div>
+    </div>
+    <div class="p c4s s3r pad-s reveal" style="grid-column:9/span 4;grid-row:5/span 3">
+      <div class="lb16" style="color:var(--ink);opacity:0.5;margin-bottom:4px">07</div>
+      <div class="d44" style="color:var(--ink);margin-bottom:8px;font-size:36px">Cookie 管理</div>
+      <div class="b20" style="color:var(--ink)">Python + pickle<br>登录态持久化<br>Session 管理</div>
+    </div>
+  </div>
+  <div class="pn">03 / 25</div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SLIDE 04 · Python 技术亮点（一）
+     ════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="frame">
+    <div class="p pl c12s s1 pad-m reveal" style="grid-column:1/span 12;display:flex;align-items:center;gap:20px">
+      <div class="lb" style="color:var(--ink)">03</div>
+      <div class="d56" style="color:var(--ink)">Python 核心技术亮点</div>
+    </div>
+    <div class="p pk c6s s6r pad-m reveal" style="grid-column:1/span 6;grid-row:2/span 6">
+      <div class="lb16" style="color:var(--lemon);margin-bottom:8px">TECHNIQUE 01</div>
+      <div class="d44" style="color:var(--paper);margin-bottom:12px">正则薪资解析</div>
+      <div class="b20" style="color:var(--paper);font-family:var(--f-mono);font-size:18px;line-height:1.6">
+        def parse_salary(salary_raw):<br>
+        &nbsp;&nbsp;# K 模式: "15k-25k"<br>
+        &nbsp;&nbsp;k = re.match(r'(\d+)[kK]?\s*-\s*(\d+)[kK]', s)<br>
+        &nbsp;&nbsp;if k: return int(m1*1000), int(m2*1000)<br>
+        <br>
+        &nbsp;&nbsp;# 日薪模式: "200-300元/天"<br>
+        &nbsp;&nbsp;d = re.match(r'(\d+)-(\d+)元?/天', s)<br>
+        &nbsp;&nbsp;if d: return int(d1)*22, int(d2)*22<br>
+        <br>
+        &nbsp;&nbsp;# "25k以上"<br>
+        &nbsp;&nbsp;a = re.match(r'(\d+)[kK]以上', s)<br>
+        <br>
+        &nbsp;&nbsp;# "15000-25000元/月"<br>
+        &nbsp;&nbsp;r = re.match(r'(\d+)-(\d+)元?', s)<br>
+        <br>
+        &nbsp;&nbsp;# "面议"<br>
+        &nbsp;&nbsp;if '面议' in s: return NaN, NaN<br>
+      </div>
+    </div>
+    <div class="p c6s s6r pad-m reveal" style="grid-column:7/span 6;grid-row:2/span 6">
+      <div class="lb16" style="color:var(--ink);opacity:0.5;margin-bottom:8px">TECHNIQUE 02</div>
+      <div class="d44" style="color:var(--ink);margin-bottom:12px">Selenium + JS 混合架构</div>
+      <div class="b20" style="color:var(--ink);font-family:var(--f-mono);font-size:18px;line-height:1.6">
+        class LagouPythonCrawler:<br>
+        <br>
+        &nbsp;&nbsp;def start_browser(self):<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;opts = ChromeOptions()<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;opts.add_argument(<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"--user-data-dir=..")<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;self.driver = Chrome(opts)<br>
+        <br>
+        &nbsp;&nbsp;def fetch_via_js(self, kw, pg):<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;self.driver.get(lagou_url)<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;res = self.driver\<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.execute_script(js_code)<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return json.loads(res)<br>
+      </div>
+    </div>
+  </div>
+  <div class="pn pk">04 / 25</div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SLIDE 05 · Python 技术亮点（二）
+     ════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="frame">
+    <div class="p c12s s1 pad-m reveal" style="grid-column:1/span 12;display:flex;align-items:center;gap:20px">
+      <div class="lb" style="color:var(--ink)">03</div>
+      <div class="d56" style="color:var(--ink)">Python 核心技术亮点（续）</div>
+    </div>
+    <div class="p c6s s6r pad-m reveal" style="grid-column:1/span 6;grid-row:2/span 6">
+      <div class="lb16" style="color:var(--ink);opacity:0.5;margin-bottom:8px">TECHNIQUE 03</div>
+      <div class="d44" style="color:var(--ink);margin-bottom:12px">pandas 多维度交叉分析</div>
+      <div class="b20" style="color:var(--ink);font-family:var(--f-mono);font-size:18px;line-height:1.5">
+        def compute_overview(df):<br>
+        &nbsp;&nbsp;avg = df['salary_mid'].mean()<br>
+        &nbsp;&nbsp;med = df['salary_mid'].median()<br>
+        &nbsp;&nbsp;q25 = df['salary_mid'].quantile(0.25)<br>
+        &nbsp;&nbsp;q75 = df['salary_mid'].quantile(0.75)<br>
+        <br>
+        def city_salary_analysis(df):<br>
+        &nbsp;&nbsp;city = df.groupby('city').agg(<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;avg=('salary_mid','mean'),<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;cnt=('salary_mid','count')<br>
+        &nbsp;&nbsp;).query('cnt >= 5').sort_values('avg')<br>
+      </div>
+    </div>
+    <div class="p pl c6s s6r pad-m reveal" style="grid-column:7/span 6;grid-row:2/span 6">
+      <div class="lb16" style="color:var(--ink);opacity:0.6;margin-bottom:8px">TECHNIQUE 04</div>
+      <div class="d44" style="color:var(--ink);margin-bottom:12px">数据清洗管道</div>
+      <div class="b20" style="color:var(--ink);font-family:var(--f-mono);font-size:18px;line-height:1.6">
+        def normalize_city(city_str):<br>
+        &nbsp;&nbsp;s = re.sub(r'市$', '', str(city_str))<br>
+        &nbsp;&nbsp;mapping = {'bj': '北京',<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;'sh': '上海', 'gz': '广州'}<br>
+        &nbsp;&nbsp;return mapping.get(s.lower(), s)<br>
+        <br>
+        def deduplicate(df):<br>
+        &nbsp;&nbsp;return df.drop_duplicates(<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;subset=['job_title',<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;'company_name'])<br>
+        <br>
+        # UTF-8-SIG (BOM) 编码<br>
+        # Excel 直接打开无乱码<br>
+      </div>
+    </div>
+  </div>
+  <div class="pn">05 / 25</div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SLIDE 06 · 爬虫合规声明（一）
+     ════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="frame">
+    <div class="p pk c12s s1 pad-m reveal" style="grid-column:1/span 12;display:flex;align-items:center;gap:20px">
+      <div class="lb" style="color:var(--lemon)">04</div>
+      <div class="d56" style="color:var(--paper)">爬虫合规声明</div>
+    </div>
+    <div class="p c4s s4r pad-m reveal" style="grid-column:1/span 4;grid-row:2/span 4">
+      <div class="stat96" style="color:var(--ink);font-size:72px;margin-bottom:12px">01</div>
+      <div class="d44" style="color:var(--ink);margin-bottom:12px;font-size:36px">仅爬公开数据</div>
+      <div class="b20" style="color:var(--ink)">所有数据均为企业主动发布的公开招聘信息，不涉及个人隐私或商业秘密。未尝试绕过登录墙爬取非公开信息。拉勾网的 robots.txt 未明确禁止对 /jobs/ 路径的自动化访问。</div>
+    </div>
+    <div class="p pl c4s s4r pad-m reveal" style="grid-column:5/span 4;grid-row:2/span 4">
+      <div class="stat96" style="color:var(--ink);font-size:72px;margin-bottom:12px">02</div>
+      <div class="d44" style="color:var(--ink);margin-bottom:12px;font-size:36px">学术非商业</div>
+      <div class="b20" style="color:var(--ink)">本项目为《Python 程序设计》课程期末大实验，不涉及任何商业用途或盈利目的。所有分析结果仅用于课堂展示和学术交流，不会对外商业发布。</div>
+    </div>
+    <div class="p c4s s4r pad-m reveal" style="grid-column:9/span 4;grid-row:2/span 4">
+      <div class="stat96" style="color:var(--ink);font-size:72px;margin-bottom:12px">03</div>
+      <div class="d44" style="color:var(--ink);margin-bottom:12px;font-size:36px">控制采集频率</div>
+      <div class="b20" style="color:var(--ink)">请求间隔 3-8 秒随机，分批次爬取（每次 8-10 个关键词），大类间暂停 15-30 秒。单次请求间隔远低于正常用户浏览频率，不会对目标服务器造成负担。</div>
+    </div>
+    <div class="p c12s s3r pad-m reveal" style="grid-column:1/span 12;grid-row:6/span 3">
+      <div class="lb16" style="color:var(--ink);opacity:0.5;margin-bottom:8px">反爬策略细则</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px">
+        <div><div class="lb14" style="color:var(--ink)">请求间隔</div><div class="b20" style="color:var(--ink)">3 - 8 秒随机</div></div>
+        <div><div class="lb14" style="color:var(--ink)">分批次爬取</div><div class="b20" style="color:var(--ink)">每次 8-10 关键词</div></div>
+        <div><div class="lb14" style="color:var(--ink)">关键词延迟</div><div class="b20" style="color:var(--ink)">2 - 5 秒</div></div>
+        <div><div class="lb14" style="color:var(--ink)">大类间暂停</div><div class="b20" style="color:var(--ink)">15 - 30 秒</div></div>
+        <div><div class="lb14" style="color:var(--ink)">UA 轮换</div><div class="b20" style="color:var(--ink)">7 个 Chrome/Firefox</div></div>
+        <div><div class="lb14" style="color:var(--ink)">每日上限</div><div class="b20" style="color:var(--ink)">约 2,500 条</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="pn pk">06 / 25</div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SLIDE 07 · 系统架构
+     ════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="frame">
+    <div class="p c12s s1 pad-m reveal" style="grid-column:1/span 12;display:flex;align-items:center;gap:20px">
+      <div class="lb" style="color:var(--ink)">05</div>
+      <div class="d56" style="color:var(--ink)">系统架构 — 数据流</div>
+    </div>
+    <div class="p pk c12s s3r pad-m reveal" style="grid-column:1/span 12;grid-row:2/span 3">
+      <div class="lb16" style="color:var(--lemon);margin-bottom:8px">DATA PIPELINE</div>
+      <div style="display:flex;align-items:center;gap:16px;color:var(--paper);font-family:var(--f-mono);font-size:20px;letter-spacing:0.04em">
+        <span>拉勾 AJAX API</span><span style="font-size:28px">→</span>
+        <span>crawler/<br>python_spider.py</span><span style="font-size:28px">→</span>
+        <span>data/raw/<br>2,302 条 CSV</span><span style="font-size:28px">→</span>
+        <span>analysis/<br>clean.py</span><span style="font-size:28px">→</span>
+        <span>data/cleaned/<br>1,810 条 CSV</span><span style="font-size:28px">→</span>
+        <span>analysis/<br>analyze.py</span><span style="font-size:28px">→</span>
+        <span>release/<br>report.html</span>
+      </div>
+    </div>
+    <div class="p c6s s4r pad-m reveal" style="grid-column:1/span 6;grid-row:5/span 4">
+      <div class="lb16" style="color:var(--ink);opacity:0.5;margin-bottom:8px">模块划分</div>
+      <div class="d44" style="color:var(--ink);margin-bottom:12px;font-size:36px">四大模块</div>
+      <div class="b20" style="color:var(--ink)"><b>crawler/</b> — 数据采集、Cookie 管理、UA 轮换<br><b>analysis/</b> — 数据清洗、统计分析、词频提取<br><b>data/</b> — raw（原始）+ cleaned（清洗后）<br><b>release/</b> — 自包含 HTML 报告 + 可下载数据<br><br>共 9 个 Python 文件、2,000+ 行代码、7 个 Python 库（pandas / numpy / jieba / json / csv / re / pickle）</div>
+    </div>
+    <div class="p pl c6s s4r pad-m reveal" style="grid-column:7/span 6;grid-row:5/span 4">
+      <div class="lb16" style="color:var(--ink);opacity:0.6;margin-bottom:8px">文件结构</div>
+      <div class="d44" style="color:var(--ink);margin-bottom:12px;font-size:36px">一目了然</div>
+      <div class="b20" style="color:var(--ink);font-family:var(--f-mono);font-size:16px;line-height:1.5">
+        python_hw/<br>
+        ├── crawler/ (config.py · spider.py)<br>
+        ├── analysis/ (clean.py · analyze.py)<br>
+        ├── data/ (raw/ · cleaned/)<br>
+        ├── release/ (report.html)<br>
+        ├── demo/ (离线展示)<br>
+        └── 项目终期报告.md
+      </div>
+    </div>
+  </div>
+  <div class="pn">07 / 25</div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SLIDE 08 · 数据采集
+     ════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="frame">
+    <div class="p c12s s1 pad-m reveal" style="grid-column:1/span 12;display:flex;align-items:center;gap:20px">
+      <div class="lb" style="color:var(--ink)">06</div>
+      <div class="d56" style="color:var(--ink)">数据采集</div>
+    </div>
+    <div class="p pk c5s s3r pad-m reveal" style="grid-column:1/span 5;grid-row:2/span 3">
+      <div class="lb16" style="color:var(--lemon);margin-bottom:8px">API 逆向分析</div>
+      <div class="d44" style="color:var(--paper);margin-bottom:8px;font-size:36px">拉勾 AJAX 接口</div>
+      <div class="b20" style="color:var(--paper);font-family:var(--f-mono);font-size:18px;line-height:1.5">
+        POST /jobs/positionAjax.json<br>
+        参数:<br>
+        &nbsp;&nbsp;first → true/false<br>
+        &nbsp;&nbsp;pn → 页码 (1,2,3...)<br>
+        &nbsp;&nbsp;kd → 搜索关键词<br>
+        <br>
+        返回: JSON<br>
+        单页: 约 15 条<br>
+        结构: content.positionResult.result[]
+      </div>
+    </div>
+    <div class="p c7s s3r pad-m reveal" style="grid-column:6/span 7;grid-row:2/span 3">
+      <div class="lb16" style="color:var(--ink);opacity:0.5;margin-bottom:8px">采集结果</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+        <div class="p pl pad-s" style="text-align:center"><div class="stat96" style="font-size:64px;color:var(--ink)">2,302</div><div class="lb14" style="color:var(--ink);opacity:0.6">原始采集</div></div>
+        <div class="p pk pad-s" style="text-align:center"><div class="stat96" style="font-size:64px;color:var(--paper)">1,810</div><div class="lb14" style="color:var(--paper);opacity:0.6">清洗后</div></div>
+        <div class="p pad-s" style="text-align:center"><div class="stat96" style="font-size:64px;color:var(--ink)">84</div><div class="lb14" style="color:var(--ink);opacity:0.6">城市</div></div>
+        <div class="p pad-s" style="text-align:center"><div class="stat96" style="font-size:64px;color:var(--ink)">1,316</div><div class="lb14" style="color:var(--ink);opacity:0.6">企业</div></div>
+      </div>
+    </div>
+    <div class="p c12s s4r pad-m reveal" style="grid-column:1/span 12;grid-row:5/span 4">
+      <div class="lb16" style="color:var(--ink);opacity:0.5;margin-bottom:8px">8 大技术分类 × 48 个关键词</div>
+      <div class="d44" style="color:var(--ink);margin-bottom:8px;font-size:30px">后端开发</div>
+      <div class="b20" style="color:var(--ink);margin-bottom:12px">Java · Python · Golang · C++ · PHP · Node.js · 全栈工程师 · C# · 区块链</div>
+      <div class="d44" style="color:var(--ink);margin-bottom:8px;font-size:30px">前端移动开发</div>
+      <div class="b20" style="color:var(--ink);margin-bottom:12px">前端开发 · Android · iOS · JavaScript · 鸿蒙 · U3D</div>
+      <div class="d44" style="color:var(--ink);margin-bottom:8px;font-size:30px">测试 · 运维 · 人工智能 · 数据 · 项目管理 · 高端技术</div>
+      <div class="b20" style="color:var(--ink);margin-bottom:6px">测试工程师、自动化测试、测试开发 / 运维工程师、网络工程师、网络安全、DBA / 算法工程师、机器学习、深度学习、大模型、自动驾驶 / 数据分析师、数据开发、爬虫工程师 / 项目经理、实施工程师 / 技术经理、架构师、技术总监、CTO</div>
+    </div>
+  </div>
+  <div class="pn pk">08 / 25</div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SLIDE 09 · 数据清洗与分析
+     ════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="frame">
+    <div class="p pl c12s s1 pad-m reveal" style="grid-column:1/span 12;display:flex;align-items:center;gap:20px">
+      <div class="lb" style="color:var(--ink)">07</div>
+      <div class="d56" style="color:var(--ink)">数据清洗与分析</div>
+    </div>
+    <div class="p c6s s3r pad-m reveal" style="grid-column:1/span 6;grid-row:2/span 3">
+      <div class="lb16" style="color:var(--ink);opacity:0.5;margin-bottom:8px">CSV 文件 · 13 字段</div>
+      <div style="display:grid;grid-template-columns:1fr 2fr;gap:4px 12px;margin-top:8px">
+        <div class="lb14" style="color:var(--ink)">job_title</div><div class="b20" style="color:var(--ink);font-size:16px">岗位名称</div>
+        <div class="lb14" style="color:var(--ink)">company_name</div><div class="b20" style="color:var(--ink);font-size:16px">企业名称</div>
+        <div class="lb14" style="color:var(--ink)">salary_raw</div><div class="b20" style="color:var(--ink);font-size:16px">原始薪资文本 → 解析</div>
+        <div class="lb14" style="color:var(--ink)">salary_mid</div><div class="b20" style="color:var(--ink);font-size:16px">中值薪资（分析用）</div>
+        <div class="lb14" style="color:var(--ink)">city</div><div class="b20" style="color:var(--ink);font-size:16px">标准化城市 (去"市")</div>
+        <div class="lb14" style="color:var(--ink)">education</div><div class="b20" style="color:var(--ink);font-size:16px">学历要求</div>
+        <div class="lb14" style="color:var(--ink)">experience</div><div class="b20" style="color:var(--ink);font-size:16px">经验年限</div>
+        <div class="lb14" style="color:var(--ink)">category</div><div class="b20" style="color:var(--ink);font-size:16px">大类</div>
+        <div class="lb14" style="color:var(--ink)">sub_category</div><div class="b20" style="color:var(--ink);font-size:16px">子方向</div>
+        <div class="lb14" style="color:var(--ink)">company_size</div><div class="b20" style="color:var(--ink);font-size:16px">公司规模</div>
+      </div>
+      <div class="b20" style="color:var(--ink);margin-top:12px;font-size:18px">编码：<b>UTF-8-SIG</b> (BOM) — Excel 直接打开无乱码</div>
+    </div>
+    <div class="p c6s s3r pad-m reveal" style="grid-column:7/span 6;grid-row:2/span 3">
+      <div class="lb16" style="color:var(--ink);opacity:0.5;margin-bottom:8px">统计方法</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:8px">
+        <div>
+          <div class="lb14" style="color:var(--ink)">城市薪资排名</div>
+          <div class="b20" style="color:var(--ink);font-size:15px">groupby().mean()<br>.sort_values()<br>(样本 ≥ 5)</div>
+        </div>
+        <div>
+          <div class="lb14" style="color:var(--ink)">分类薪资</div>
+          <div class="b20" style="color:var(--ink);font-size:15px">groupby().agg(<br>['mean','median'])</div>
+        </div>
+        <div>
+          <div class="lb14" style="color:var(--ink)">学历分布</div>
+          <div class="b20" style="color:var(--ink);font-size:15px">value_counts()<br>+ nunique()</div>
+        </div>
+        <div>
+          <div class="lb14" style="color:var(--ink)">技能词频</div>
+          <div class="b20" style="color:var(--ink);font-size:15px">jieba 分词<br>+ 精确匹配</div>
+        </div>
+        <div>
+          <div class="lb14" style="color:var(--ink)">薪资分布</div>
+          <div class="b20" style="color:var(--ink);font-size:15px">pd.cut()<br>9 区间等距分箱</div>
+        </div>
+        <div>
+          <div class="lb14" style="color:var(--ink)">去重</div>
+          <div class="b20" style="color:var(--ink);font-size:15px">drop_duplicates<br>删除 492 条</div>
+        </div>
+      </div>
+    </div>
+    <div class="p pk c12s s4r pad-m reveal" style="grid-column:1/span 12;grid-row:5/span 4">
+      <div class="lb16" style="color:var(--lemon);margin-bottom:8px">数据概况</div>
+      <div style="display:flex;gap:40px;margin-top:12px">
+        <div style="text-align:center"><div class="stat96" style="font-size:80px;color:var(--paper)">1,810</div><div class="lb14" style="color:var(--paper);opacity:0.6">总岗位</div></div>
+        <div style="text-align:center"><div class="stat96" style="font-size:80px;color:var(--paper)">20,939</div><div class="lb14" style="color:var(--paper);opacity:0.6">平均月薪</div></div>
+        <div style="text-align:center"><div class="stat96" style="font-size:80px;color:var(--lemon)">16,000</div><div class="lb14" style="color:var(--lemon);opacity:0.6">中位数</div></div>
+        <div style="text-align:center"><div class="stat96" style="font-size:80px;color:var(--paper)">11,500</div><div class="lb14" style="color:var(--paper);opacity:0.6">Q1 (25%)</div></div>
+        <div style="text-align:center"><div class="stat96" style="font-size:80px;color:var(--paper)">25,000</div><div class="lb14" style="color:var(--paper);opacity:0.6">Q3 (75%)</div></div>
+      </div>
+      <div class="b20" style="color:var(--paper);margin-top:16px;text-align:center">城市 Top 5：上海(274) · 深圳(241) · 北京(239) · 广州(115) · 杭州(94)</div>
+    </div>
+  </div>
+  <div class="pn pk">09 / 25</div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SLIDE 10 · 数据分析结论（一）—— 城市薪资
+     ════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="frame">
+    <div class="p c12s s1 pad-m reveal" style="grid-column:1/span 12;display:flex;align-items:center;gap:20px">
+      <div class="lb" style="color:var(--ink)">08</div>
+      <div class="d56" style="color:var(--ink)">数据分析结论：城市薪资排名</div>
+    </div>
+    <div class="p pk c5s s6r pad-m reveal" style="grid-column:1/span 5;grid-row:2/span 6">
+      <div class="lb16" style="color:var(--lemon);margin-bottom:12px">城市薪资 TOP 5</div>
+      <div style="margin-top:16px">
+        <div style="display:flex;align-items:center;margin-bottom:24px"><span class="d56" style="color:var(--paper);margin-right:16px">01</span><span class="d44" style="color:var(--paper);margin-right:24px">北京</span><span class="stat96" style="color:var(--lemon);font-size:64px">¥29,745</span></div>
+        <div style="display:flex;align-items:center;margin-bottom:24px"><span class="d56" style="color:var(--paper);margin-right:16px">02</span><span class="d44" style="color:var(--paper);margin-right:24px">杭州</span><span class="stat96" style="color:var(--paper);font-size:64px">¥26,000</span></div>
+        <div style="display:flex;align-items:center;margin-bottom:24px"><span class="d56" style="color:var(--paper);margin-right:16px">03</span><span class="d44" style="color:var(--paper);margin-right:24px">深圳</span><span class="stat96" style="color:var(--paper);font-size:64px">¥25,801</span></div>
+        <div style="display:flex;align-items:center;margin-bottom:24px"><span class="d56" style="color:var(--paper);margin-right:16px">04</span><span class="d44" style="color:var(--paper);margin-right:24px">上海</span><span class="stat96" style="color:var(--paper);font-size:64px">¥23,615</span></div>
+        <div style="display:flex;align-items:center"><span class="d56" style="color:var(--paper);margin-right:16px">05</span><span class="d44" style="color:var(--paper);margin-right:24px">成都</span><span class="stat96" style="color:var(--paper);font-size:64px">¥16,112</span></div>
+      </div>
+    </div>
+    <div class="p pl c7s s6r pad-m reveal" style="grid-column:6/span 7;grid-row:2/span 6">
+      <div class="lb16" style="color:var(--ink);opacity:0.6;margin-bottom:12px">核心洞察</div>
+      <div class="d44" style="color:var(--ink);margin-bottom:16px;font-size:36px">一线领先，新一线追赶</div>
+      <div class="b22" style="color:var(--ink);line-height:1.6">
+        北京以 <b>¥29,745</b> 的月薪均值位居全国榜首，杭州 ¥26,000 和深圳 ¥25,801 紧随其后。一线城市在计算机岗位的薪资优势仍然明显，但以杭州、成都为代表的新一线城市薪资差距正在快速缩小。
+        <br><br>
+        城市×技能热力图进一步揭示——<b>深圳的区块链需求 (13次) 全国最密集</b>，反映出该城市在 Web3/区块链领域的产业集聚效应；<b>北京的自然语言处理需求 (33次) 遥遥领先</b>，与其密集的 AI 研究机构和大型互联网公司总部高度相关。
+        <br><br>
+        这一数据提示我们：不同城市的技术生态已经出现明显分化——求职者应根据自身技术方向选择目标城市，而非仅看薪资数字。
+      </div>
+    </div>
+  </div>
+  <div class="pn pk">10 / 25</div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SLIDE 11 · 技能热度
+     ════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="frame">
+    <div class="p pl c12s s1 pad-m reveal" style="grid-column:1/span 12;display:flex;align-items:center;gap:20px">
+      <div class="lb" style="color:var(--ink)">09</div>
+      <div class="d56" style="color:var(--ink)">数据分析结论：技能热度</div>
+    </div>
+    <div class="p c3s s3r pad-s reveal" style="grid-column:1/span 3;grid-row:2/span 3;text-align:center;display:flex;flex-direction:column;justify-content:center">
+      <div class="stat156" style="font-size:100px;color:var(--ink)">200</div><div class="d44" style="color:var(--ink);font-size:36px">Python</div>
+    </div>
+    <div class="p pk c3s s3r pad-s reveal" style="grid-column:4/span 3;grid-row:2/span 3;text-align:center;display:flex;flex-direction:column;justify-content:center">
+      <div class="stat156" style="font-size:100px;color:var(--paper)">180</div><div class="d44" style="color:var(--paper);font-size:36px">Java</div>
+    </div>
+    <div class="p pl c3s s3r pad-s reveal" style="grid-column:7/span 3;grid-row:2/span 3;text-align:center;display:flex;flex-direction:column;justify-content:center">
+      <div class="stat156" style="font-size:100px;color:var(--ink)">76</div><div class="d44" style="color:var(--ink);font-size:36px">区块链</div>
+    </div>
+    <div class="p c3s s3r pad-s reveal" style="grid-column:10/span 3;grid-row:2/span 3;text-align:center;display:flex;flex-direction:column;justify-content:center">
+      <div class="stat156" style="font-size:100px;color:var(--ink)">71</div><div class="d44" style="color:var(--ink);font-size:36px">前端</div>
+    </div>
+    <div class="p c4s s3r pad-s reveal" style="grid-column:1/span 4;grid-row:5/span 3;text-align:center;display:flex;flex-direction:column;justify-content:center">
+      <div class="stat156" style="font-size:80px;color:var(--ink)">64</div><div class="d44" style="color:var(--ink);font-size:30px">C++</div>
+    </div>
+    <div class="p pk c4s s3r pad-s reveal" style="grid-column:5/span 4;grid-row:5/span 3;text-align:center;display:flex;flex-direction:column;justify-content:center">
+      <div class="stat156" style="font-size:80px;color:var(--paper)">61</div><div class="d44" style="color:var(--paper);font-size:30px">自然语言处理</div>
+    </div>
+    <div class="p pl c4s s3r pad-s reveal" style="grid-column:9/span 4;grid-row:5/span 3;text-align:center;display:flex;flex-direction:column;justify-content:center">
+      <div class="stat156" style="font-size:80px;color:var(--ink)">51</div><div class="d44" style="color:var(--ink);font-size:30px">大模型</div>
+    </div>
+  </div>
+  <div class="pn">11 / 25</div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SLIDE 12 · 结论：学历+经验+薪资分布
+     ════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="frame">
+    <div class="p c12s s1 pad-m reveal" style="grid-column:1/span 12;display:flex;align-items:center;gap:20px">
+      <div class="lb" style="color:var(--ink)">10</div>
+      <div class="d56" style="color:var(--ink)">数据分析结论：学历 · 经验 · 薪资分布</div>
+    </div>
+    <div class="p pk c4s s3r pad-m reveal" style="grid-column:1/span 4;grid-row:2/span 3">
+      <div class="lb16" style="color:var(--lemon);margin-bottom:8px">学历与薪资正相关</div>
+      <div class="b20" style="color:var(--paper);line-height:1.6">本科 <b>74%</b> 为绝对主力<br>大专 17% · 硕士 6%<br><br>学历越高薪资越高：<br>博士 ¥39,389<br>硕士 ¥29,832<br>本科 ¥21,768<br>大专 ¥12,554<br><br>教育投资回报显著</div>
+    </div>
+    <div class="p c4s s3r pad-m reveal" style="grid-column:5/span 4;grid-row:2/span 3">
+      <div class="lb16" style="color:var(--ink);opacity:0.5;margin-bottom:8px">经验年限溢价</div>
+      <div class="b20" style="color:var(--ink);line-height:1.6">3-5年 <b>663条 (37%)</b><br>岗位需求最大<br><br>各阶段平均薪资：<br>&lt;1年 ¥10,357<br>1-3年 ¥14,088<br>3-5年 ¥19,681<br>5-10年 ¥26,641<br><b>10年+ ¥48,681</b><br><br>经验溢价极为明显</div>
+    </div>
+    <div class="p pl c4s s3r pad-m reveal" style="grid-column:9/span 4;grid-row:2/span 3">
+      <div class="lb16" style="color:var(--ink);opacity:0.6;margin-bottom:8px">薪资分布特征</div>
+      <div class="b20" style="color:var(--ink);line-height:1.6">右偏分布<br><b>10-15K</b> 区间最密集<br>473条 / 26%<br><br>15-30K 覆盖50%岗位<br><br><b>中位数 16K</b><br>更能反映市场真实水平<br><br>均值20.9K被高端岗位<br>（50K+共73条）拉高</div>
+    </div>
+    <div class="p c12s s4r pad-m reveal" style="grid-column:1/span 12;grid-row:5/span 4">
+      <div class="lb16" style="color:var(--ink);opacity:0.5;margin-bottom:8px">公司规模与薪资 · U 型关系</div>
+      <div class="d44" style="color:var(--ink);margin-bottom:12px;font-size:36px">两端高，中间低 — 小微企业同样愿为技术人才支付高溢价</div>
+      <div class="b20" style="color:var(--ink);line-height:1.6">
+        公司规模与薪资呈现典型的 <b>U型关系</b>：微型企业 (&lt;15人) 平均薪资 ¥27,419，大型企业 (2000+) ¥27,860，而中间规模 (150-500人) 仅为 ¥20,242。这表明：<b>小微企业为了吸引关键技术人才，同样愿意支付与大厂接近的薪资水平</b>。求职者在择业时不必只盯着大厂——小而精的初创团队可能提供更具竞争力的薪酬。
+        <br><br>高薪子方向方面：<b>CTO 以 ¥87,738 月薪登顶</b>，推荐算法（¥45,750）与机器学习（¥45,062）紧随其后。技术总监（¥38,761）、架构师（¥31,266）稳居 30K+ 高位。
+      </div>
+    </div>
+  </div>
+  <div class="pn">12 / 25</div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SLIDE 13 · 技术探索历程（一）
+     ════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="frame">
+    <div class="p pk c12s s1 pad-m reveal" style="grid-column:1/span 12;display:flex;align-items:center;gap:20px">
+      <div class="lb" style="color:var(--lemon)">11</div>
+      <div class="d56" style="color:var(--paper)">技术探索历程：三次失败</div>
+    </div>
+    <div class="p c4s s7r pad-m reveal" style="grid-column:1/span 4;grid-row:2/span 7">
+      <div class="lb16" style="color:var(--ink);opacity:0.5;margin-bottom:8px">方案一</div>
+      <div class="d44" style="color:var(--ink);margin-bottom:8px;font-size:36px">纯 requests 直调</div>
+      <div class="b20" style="color:var(--ink);font-family:var(--f-mono);font-size:16px;line-height:1.4;margin-bottom:12px">
+        resp = requests.post(<br>
+        &nbsp;&nbsp;url, data=params,<br>
+        &nbsp;&nbsp;headers=headers,<br>
+        &nbsp;&nbsp;cookies=cookies<br>
+        )<br>
+        # 返回: &lt;!doctypehtml&gt;<br>
+        # &lt;meta name="aliyun_waf_aa"&gt;
+      </div>
+      <div class="b20" style="color:var(--ink);font-weight:700;color:var(--ink)">失败原因</div>
+      <div class="b20" style="color:var(--ink)">Python requests 库的 TLS 握手指纹（ja3）与真实浏览器不同，Cloudflare + 阿里云 WAF 识别后返回滑块验证 HTML 而非 JSON。这是最直接的尝试，也是最快失败的一次——但让我们明确了核心问题在于"请求指纹"而非 API 本身。</div>
+    </div>
+    <div class="p pl c4s s7r pad-m reveal" style="grid-column:5/span 4;grid-row:2/span 7">
+      <div class="lb16" style="color:var(--ink);opacity:0.6;margin-bottom:8px">方案二</div>
+      <div class="d44" style="color:var(--ink);margin-bottom:8px;font-size:36px">GitHub 开源项目</div>
+      <div class="b20" style="color:var(--ink);margin-bottom:12px;line-height:1.6">研究两个开源爬虫项目：<br><b>LagouSpider</b> (2018)<br>requests.post() 直调 API<br><br><b>PyLoom</b><br>分布式爬虫框架</div>
+      <div class="b20" style="color:var(--ink);font-weight:700">失败原因</div>
+      <div class="b20" style="color:var(--ink)">两个项目均编写于2018年，当时拉勾网尚未部署 WAF。八年间技术环境已发生根本变化——缺少 WAF 对抗机制导致代码完全失效。<b>但 API 调用思路和数据解析逻辑仍为后续开发提供了重要参考。</b></div>
+    </div>
+    <div class="p c4s s7r pad-m reveal" style="grid-column:9/span 4;grid-row:2/span 7">
+      <div class="lb16" style="color:var(--ink);opacity:0.5;margin-bottom:8px">方案三</div>
+      <div class="d44" style="color:var(--ink);margin-bottom:8px;font-size:36px">agent-browser</div>
+      <div class="b20" style="color:var(--ink);margin-bottom:12px;line-height:1.6">尝试使用 agent-browser 工具自动控制系统 Chrome 登录拉勾网</div>
+      <div class="b20" style="color:var(--ink);font-weight:700">部分失败原因</div>
+      <div class="b20" style="color:var(--ink)">① VC++ 运行时缺失（内置 Chrome 无法启动）<br>② Cookie 读取需要管理员权限<br>③ 滑块验证码无法自动化——需要人工拖动，agent-browser 的自动化操作被行为检测拦截</div>
+    </div>
+  </div>
+  <div class="pn pk">13 / 25</div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SLIDE 14 · 技术探索历程（二）— 突破
+     ════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="frame">
+    <div class="p pk c12s s1 pad-m reveal" style="grid-column:1/span 12;display:flex;align-items:center;gap:20px">
+      <div class="lb" style="color:var(--lemon)">12</div>
+      <div class="d56" style="color:var(--paper)">关键突破：Console JS Fetch</div>
+    </div>
+    <div class="p c7s s5r pad-m reveal" style="grid-column:1/span 7;grid-row:2/span 5">
+      <div class="lb16" style="color:var(--ink);opacity:0.5;margin-bottom:12px">方案四 · 浏览器 Console 执行</div>
+      <div class="d44" style="color:var(--ink);margin-bottom:12px;font-size:36px">同源策略 <mark>绕过 WAF</mark></div>
+      <div class="b20" style="color:var(--ink);font-family:var(--f-mono);font-size:17px;line-height:1.5;margin-bottom:16px">
+        // 在已登录拉勾的 Chrome Console<br>
+        var fd = new URLSearchParams();<br>
+        fd.append('first', 'true');<br>
+        fd.append('pn', '1');<br>
+        fd.append('kd', 'Python');<br>
+        <br>
+        var r = await fetch(<br>
+        &nbsp;&nbsp;'/jobs/positionAjax.json',<br>
+        &nbsp;&nbsp;{ method: 'POST', body: fd }<br>
+        );<br>
+        return await r.json();<br>
+      </div>
+      <div class="b20" style="color:var(--ink)" class="reveal">在浏览器 Console 中执行 fetch() 调用——<b>页面同源策略使得浏览器自动携带完整的 Cookie（包括 httpOnly）和 WAF Token</b>，拉勾服务器无法区分这是手动浏览还是脚本调用。</div>
+    </div>
+    <div class="p pl c5s s5r pad-m reveal" style="grid-column:8/span 5;grid-row:2/span 5;display:flex;flex-direction:column;justify-content:center;align-items:center">
+      <div class="lb16" style="color:var(--ink);opacity:0.6;margin-bottom:16px">突破成果</div>
+      <div class="stat156" style="font-size:120px;color:var(--ink);text-align:center">2,302</div>
+      <div class="d44" style="color:var(--ink);text-align:center;font-size:36px;margin-bottom:16px">条真实数据</div>
+      <div class="b20" style="color:var(--ink);text-align:center">48 个关键词 × 3 页<br>约 8 分钟完成采集<br><br>验证了 API 仍然可用<br>只是需要正确的认证方式</div>
+    </div>
+    <div class="p c12s s2r pad-m reveal" style="grid-column:1/span 12;grid-row:7/span 2">
+      <div class="b20" style="color:var(--ink);line-height:1.6">这是整个项目中<b>最重要的技术突破</b>。我们认识到：问题不在于 API 本身是否可用，而在于请求的"身份"——在浏览器内部发起的请求天然拥有正确的 TLS 指纹、完整的 Cookie 链和有效的 WAF Token。这一认知直接导向了最终方案：<b>让 Python 控制一个真浏览器，在浏览器内部调用 API</b>。</div>
+    </div>
+  </div>
+  <div class="pn pk">14 / 25</div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SLIDE 15 · 最终方案 + 困难总结
+     ════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="frame">
+    <div class="p c12s s1 pad-m reveal" style="grid-column:1/span 12;display:flex;align-items:center;gap:20px">
+      <div class="lb" style="color:var(--ink)">13</div>
+      <div class="d56" style="color:var(--ink)">最终方案：Selenium Python 化</div>
+    </div>
+    <div class="p pk c5s s4r pad-m reveal" style="grid-column:1/span 5;grid-row:2/span 4">
+      <div class="lb16" style="color:var(--lemon);margin-bottom:8px">方案五 · 最终方案</div>
+      <div class="d44" style="color:var(--paper);margin-bottom:12px;font-size:36px">五步流水线</div>
+      <div class="b20" style="color:var(--paper);line-height:1.6">
+        ① 启动 Selenium Chrome<br>
+        &nbsp;&nbsp;&nbsp;复用系统 Profile<br>
+        ② 保持已有登录态<br>
+        &nbsp;&nbsp;&nbsp;+ WAF Token 有效<br>
+        ③ execute_script()<br>
+        &nbsp;&nbsp;&nbsp;在浏览器内执行 fetch<br>
+        ④ 同源请求自动<br>
+        &nbsp;&nbsp;&nbsp;带完整 Cookie<br>
+        ⑤ 返回 JSON<br>
+        &nbsp;&nbsp;&nbsp;→ Python 解析 → 写 CSV
+      </div>
+    </div>
+    <div class="p c7s s4r pad-m reveal" style="grid-column:6/span 7;grid-row:2/span 4">
+      <div class="lb16" style="color:var(--ink);opacity:0.5;margin-bottom:8px">核心代码</div>
+      <div class="b20" style="color:var(--ink);font-family:var(--f-mono);font-size:17px;line-height:1.5">
+        class LagouPythonCrawler:<br>
+        <br>
+        &nbsp;&nbsp;def start_browser(self):<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;opts = ChromeOptions()<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;opts.add_argument(<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"--user-data-dir=..")<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;self.driver = Chrome(opts)<br>
+        <br>
+        &nbsp;&nbsp;def fetch_via_js(self, kw, pg):<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;self.driver.get(lagou_url)<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;res = self.driver\<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.execute_script(js_code)<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return json.loads(res)
+      </div>
+    </div>
+    <div class="p pl c12s s3r pad-m reveal" style="grid-column:1/span 12;grid-row:6/span 3">
+      <div class="lb16" style="color:var(--ink);opacity:0.6;margin-bottom:8px">六轮尝试总结</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px">
+        <div><div class="lb14" style="color:var(--ink);opacity:0.5">WAF 拦截</div><div class="b20" style="color:var(--ink)">requests 直调 → <b style="color:var(--ink)">❌</b></div></div>
+        <div><div class="lb14" style="color:var(--ink);opacity:0.5">滑块验证</div><div class="b20" style="color:var(--ink)">agent-browser → <b style="color:var(--ink)">❌</b></div></div>
+        <div><div class="lb14" style="color:var(--ink);opacity:0.5">Cookie 不全</div><div class="b20" style="color:var(--ink)">document.cookie → <b>❌</b></div></div>
+        <div><div class="lb14" style="color:var(--ink);opacity:0.5">Cookie 读取</div><div class="b20" style="color:var(--ink)">browser_cookie3 → <b>❌</b></div></div>
+        <div><div class="lb14" style="color:var(--ink);opacity:0.5">关键突破</div><div class="b20" style="color:var(--ink);font-weight:700">Console fetch → <b>✅</b></div></div>
+        <div><div class="lb14" style="color:var(--ink);opacity:0.5">Python 化</div><div class="b20" style="color:var(--ink);font-weight:700">Selenium+JS → <b>✅</b></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="pn">15 / 25</div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SLIDE 16-22: 继续剩余内容...
+     ════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="frame">
+    <div class="p c12s s1 pad-m reveal" style="grid-column:1/span 12;display:flex;align-items:center;gap:20px">
+      <div class="lb" style="color:var(--ink)">14</div>
+      <div class="d56" style="color:var(--ink)">项目文件与代码规模</div>
+    </div>
+    <div class="p pk c6s s6r pad-m reveal" style="grid-column:1/span 6;grid-row:2/span 6">
+      <div class="lb16" style="color:var(--lemon);margin-bottom:8px">9 个 Python 文件</div>
+      <div class="b20" style="color:var(--paper);font-family:var(--f-mono);font-size:20px;line-height:1.6">
+        crawler/<br>
+        &nbsp;&nbsp;config.py (136行)<br>
+        &nbsp;&nbsp;python_spider.py (298行)<br>
+        &nbsp;&nbsp;lagou_crawler.py (258行)<br>
+        &nbsp;&nbsp;cdp_requests_crawler.py (247行)<br>
+        &nbsp;&nbsp;login_manager.py (121行)<br>
+        &nbsp;&nbsp;cookie_extractor.py (144行)<br>
+        analysis/<br>
+        &nbsp;&nbsp;clean.py (236行)<br>
+        &nbsp;&nbsp;analyze.py (195行)<br>
+        &nbsp;&nbsp;word_freq.py (415行)
+      </div>
+    </div>
+    <div class="p pl c6s s6r pad-m reveal" style="grid-column:7/span 6;grid-row:2/span 6">
+      <div class="lb16" style="color:var(--ink);opacity:0.6;margin-bottom:8px">代码统计</div>
+      <div style="display:flex;gap:40px;margin-top:24px">
+        <div style="text-align:center"><div class="stat156" style="font-size:100px;color:var(--ink)">9</div><div class="lb14" style="color:var(--ink);opacity:0.6">Python 文件</div></div>
+        <div style="text-align:center"><div class="stat156" style="font-size:100px;color:var(--ink)">2,000+</div><div class="lb14" style="color:var(--ink);opacity:0.6">行代码</div></div>
+        <div style="text-align:center"><div class="stat156" style="font-size:100px;color:var(--ink)">7</div><div class="lb14" style="color:var(--ink);opacity:0.6">Python 库</div></div>
+      </div>
+      <div class="b20" style="color:var(--ink);margin-top:24px;line-height:1.6">使用的 Python 库：<br><b>pandas · numpy · jieba · json · csv · re · pickle</b><br><br>每个库都有明确的职责分工——pandas 负责数据处理，re 负责薪资解析，jieba 负责中文分词，pickle 负责 Cookie 持久化。</div>
+    </div>
+  </div>
+  <div class="pn pk">16 / 25</div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SLIDE 17 · 数据清洗详解
+     ════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="frame">
+    <div class="p c12s s1 pad-m reveal" style="grid-column:1/span 12;display:flex;align-items:center;gap:20px">
+      <div class="lb" style="color:var(--ink)">15</div>
+      <div class="d56" style="color:var(--ink)">数据清洗流程详解</div>
+    </div>
+    <div class="p c4s s3r pad-m reveal" style="grid-column:1/span 4;grid-row:2/span 3">
+      <div class="lb16" style="color:var(--ink);opacity:0.5;margin-bottom:8px">步骤 1</div>
+      <div class="d44" style="color:var(--ink);margin-bottom:8px;font-size:36px">薪资解析</div>
+      <div class="b20" style="color:var(--ink)">一套正则匹配 7 种格式：<br>15k-25k → (15000,25000)<br>200-300元/天 → 折合月薪<br>25k以上 → (25000,NaN)<br>15000-25000元/月<br>面议 → NaN<br><br>日薪按 22 天/月折算</div>
+    </div>
+    <div class="p pk c4s s3r pad-m reveal" style="grid-column:5/span 4;grid-row:2/span 3">
+      <div class="lb16" style="color:var(--lemon);margin-bottom:8px">步骤 2</div>
+      <div class="d44" style="color:var(--paper);margin-bottom:8px;font-size:36px">城市标准化</div>
+      <div class="b20" style="color:var(--paper)">去除"市"后缀<br>北京 = 北京市<br>简写映射：<br>bj → 北京<br>sh → 上海<br>sz → 深圳<br>gz → 广州</div>
+    </div>
+    <div class="p pl c4s s3r pad-m reveal" style="grid-column:9/span 4;grid-row:2/span 3">
+      <div class="lb16" style="color:var(--ink);opacity:0.6;margin-bottom:8px">步骤 3</div>
+      <div class="d44" style="color:var(--ink);margin-bottom:8px;font-size:36px">去重清理</div>
+      <div class="b20" style="color:var(--ink)">drop_duplicates<br>按 job_title +<br>company_name 去重<br><br>删除 492 条重复<br>2,302 → 1,810<br>去重率 21.4%</div>
+    </div>
+    <div class="p c6s s4r pad-m reveal" style="grid-column:1/span 6;grid-row:5/span 4">
+      <div class="lb16" style="color:var(--ink);opacity:0.5;margin-bottom:8px">步骤 4</div>
+      <div class="d44" style="color:var(--ink);margin-bottom:8px;font-size:36px">经验/学历标准化</div>
+      <div class="b20" style="color:var(--ink);line-height:1.6">经验：1年以下 · 1-3年 · 3-5年 · 5-10年 · 10年以上 · 不限 · 在校/应届<br>学历：本科/大专/硕士/博士/不限 → 统一映射为 5 类标准值<br>公司规模：少于15人 · 15-50人 · 50-150人 · 150-500人 · 500-2000人 · 2000人以上</div>
+    </div>
+    <div class="p pk c6s s4r pad-m reveal" style="grid-column:7/span 6;grid-row:5/span 4">
+      <div class="lb16" style="color:var(--lemon);margin-bottom:8px">输出</div>
+      <div class="d44" style="color:var(--paper);margin-bottom:8px;font-size:36px">两个 CSV 文件</div>
+      <div class="b20" style="color:var(--paper);line-height:1.6">all_jobs.csv (369 KB)<br>完整数据集 · 12 个字段<br>UTF-8-SIG (BOM) 编码<br><br>knowledge_base.csv (303 KB)<br>精简版 · 适合 Excel 查阅<br><br>所有数据可直接用于<br>pandas 分析或 Excel 透视表</div>
+    </div>
+  </div>
+  <div class="pn pk">17 / 25</div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SLIDE 18 · 项目成果展示
+     ════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="frame">
+    <div class="p c12s s1 pad-m reveal" style="grid-column:1/span 12;display:flex;align-items:center;gap:20px">
+      <div class="lb" style="color:var(--ink)">16</div>
+      <div class="d56" style="color:var(--ink)">项目成果展示</div>
+    </div>
+    <div class="p pk c5s s7r pad-m reveal" style="grid-column:1/span 5;grid-row:2/span 7">
+      <div class="lb16" style="color:var(--lemon);margin-bottom:12px">数据产出</div>
+      <div class="b20" style="color:var(--paper);font-family:var(--f-mono);font-size:18px;line-height:1.6">
+        all_jobs.csv<br>
+        &nbsp;&nbsp;369 KB · 完整数据集<br>
+        knowledge_base.csv<br>
+        &nbsp;&nbsp;303 KB · 精简便携<br>
+        charts_data.json<br>
+        &nbsp;&nbsp;6 KB · 图表数据<br>
+        enhanced_data.json<br>
+        &nbsp;&nbsp;4 KB · 增强分析
+      </div>
+    </div>
+    <div class="p pl c7s s7r pad-m reveal" style="grid-column:6/span 7;grid-row:2/span 7">
+      <div class="lb16" style="color:var(--ink);opacity:0.6;margin-bottom:12px">报告网站</div>
+      <div class="d44" style="color:var(--ink);margin-bottom:12px;font-size:36px">release/report.html</div>
+      <div class="b20" style="color:var(--ink);line-height:1.6">
+        单文件自包含分析报告<br>
+        13 个交互式 ECharts 图表<br>
+        任务控制中心视觉风格<br>
+        深海军蓝 + 琥珀 + 青色<br>
+        呼吸灯动画 + 粒子网络背景<br>
+        KPI 数字滚动特效<br>
+        数据全内联，仅依赖 1 个外部 JS<br>
+        PC / 手机端响应式布局<br><br>
+        GitHub 仓库：[待填写]
+      </div>
+    </div>
+  </div>
+  <div class="pn pk">18 / 25</div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SLIDE 19 · Cookie 提取与 CDP 理论方案
+     ════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="frame">
+    <div class="p c12s s1 pad-m reveal" style="grid-column:1/span 12;display:flex;align-items:center;gap:20px">
+      <div class="lb" style="color:var(--ink)">17</div>
+      <div class="d56" style="color:var(--ink)">Cookie 提取与 CDP 理论方案</div>
+    </div>
+    <div class="p pk c6s s6r pad-m reveal" style="grid-column:1/span 6;grid-row:2/span 6">
+      <div class="lb16" style="color:var(--lemon);margin-bottom:12px">Cookie 提取实践</div>
+      <div class="b20" style="color:var(--paper);line-height:1.6">
+        document.cookie 只能获取普通 Cookie；<br>
+        <b>httpOnly Cookie</b>（JSESSIONID、<br>
+        user_trace_token）无法通过 JS 获取。<br><br>
+        成功提取了 19 个 Cookie 并通过 pickle<br>
+        持久化存储为 cookies.pkl。<br><br>
+        <b>关键发现</b>：Python requests 即使<br>
+        持有完整 Cookie，其 TLS 握手和<br>
+        HTTP/2 帧特征仍被 WAF 识别——<br>
+        问题不在 Cookie，而在"请求指纹"。
+      </div>
+    </div>
+    <div class="p pl c6s s6r pad-m reveal" style="grid-column:7/span 6;grid-row:2/span 6">
+      <div class="lb16" style="color:var(--ink);opacity:0.6;margin-bottom:12px">CDP 理论方案</div>
+      <div class="b20" style="color:var(--ink);font-family:var(--f-mono);font-size:17px;line-height:1.5;margin-bottom:12px">
+        # CDP 协议获取所有 Cookie<br>
+        result = cdp("Network.getCookies")<br>
+        cookies = result.get("cookies", [])<br>
+        <br>
+        # 注入 requests.Session<br>
+        for c in cookies:<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;session.cookies.set(<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c['name'], c['value'])<br>
+        <br>
+        resp = session.post(url, data, headers)
+      </div>
+      <div class="b20" style="color:var(--ink)">理论可行但实践受限：ja3 指纹检测<br>可能仍在部分场景被 WAF 拦截。<br>该方案作为完整代码保留在<br>cdp_requests_crawler.py 中。</div>
+    </div>
+  </div>
+  <div class="pn pk">19 / 25</div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SLIDE 20 · 项目收获与总结
+     ════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="frame">
+    <div class="p pl c12s s1 pad-m reveal" style="grid-column:1/span 12;display:flex;align-items:center;gap:20px">
+      <div class="lb" style="color:var(--ink)">18</div>
+      <div class="d56" style="color:var(--ink)">项目收获与总结</div>
+    </div>
+    <div class="p c6s s6r pad-m reveal" style="grid-column:1/span 6;grid-row:2/span 6">
+      <div class="lb16" style="color:var(--ink);opacity:0.5;margin-bottom:12px">技术层面</div>
+      <div class="d44" style="color:var(--ink);margin-bottom:12px;font-size:36px">全链路 Python 工程</div>
+      <div class="b20" style="color:var(--ink);line-height:1.55">
+        完整实践了 Python 爬虫开发的全链路——<br>
+        从 API 逆向分析、WAF 反爬对抗、<br>
+        数据清洗到统计分析和可视化。<br><br>
+        <b>正则表达式</b>在真实工程中展现了<br>
+        强大的表达能力——7 种薪资格式<br>
+        一条链式匹配全部覆盖。<br><br>
+        <b>pandas 多维度分组聚合</b>让我们<br>
+        在几行代码内完成城市×技能、<br>
+        学历×经验的复杂交叉分析。<br><br>
+        最大的收获是理解了现代 WAF 的<br>
+        工作原理 —— TLS 指纹、Cookie<br>
+        完整性、请求头顺序 —— 以及<br>
+        真浏览器方案在反爬对抗中的<br>
+        不可替代性。
+      </div>
+    </div>
+    <div class="p pk c6s s6r pad-m reveal" style="grid-column:7/span 6;grid-row:2/span 6">
+      <div class="lb16" style="color:var(--lemon);margin-bottom:12px">工程实践与问题解决</div>
+      <div class="d44" style="color:var(--paper);margin-bottom:12px;font-size:36px">五次试错，一次突破</div>
+      <div class="b20" style="color:var(--paper);line-height:1.55">
+        经历 5 个方案的迭代试错——从<br>
+        纯 requests 失败到 Console JS<br>
+        突破，再到 Selenium Python 封装<br>
+        ——每个阶段都是真实的技术探索。<br><br>
+        <b>"发现问题 → 提出假设 → 实验验证<br>
+        → 方案迭代"</b>的过程让我们体会到<br>
+        软件工程的本质不是一次写对，<br>
+        而是在约束条件下找到可行路径。<br><br>
+        爬虫合规意识的建立也让我们明白<br>
+        <b>技术能力与法律边界同样重要</b>——<br>
+        控制采集频率、限制采集范围、<br>
+        声明非商业用途，是技术从业者<br>
+        的基本素养。
+      </div>
+    </div>
+  </div>
+  <div class="pn pk">20 / 25</div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SLIDE 21-25 · 感谢页 + 额外总结
+     ════════════════════════════════════════════ -->
+
+<section class="slide">
+  <div class="frame">
+    <div class="p pk c12s s8r pad-xl reveal" style="grid-column:1/span 12;grid-row:1/span 8;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
+      <div class="lb" style="color:var(--lemon);margin-bottom:24px">THANK YOU</div>
+      <div class="d132" style="color:var(--paper);margin-bottom:16px">感谢观看</div>
+      <div class="d44" style="color:var(--paper);margin-bottom:40px;font-size:36px">《Python 程序设计》课程期末大实验</div>
+      <div style="display:flex;gap:60px;margin-bottom:40px">
+        <div style="text-align:center"><div class="stat96" style="color:var(--lemon);font-size:64px">2,302</div><div class="lb14" style="color:var(--paper);opacity:0.6">原始采集</div></div>
+        <div style="text-align:center"><div class="stat96" style="color:var(--paper);font-size:64px">1,810</div><div class="lb14" style="color:var(--paper);opacity:0.6">清洗后</div></div>
+        <div style="text-align:center"><div class="stat96" style="color:var(--lemon);font-size:64px">84</div><div class="lb14" style="color:var(--lemon);opacity:0.6">城市</div></div>
+        <div style="text-align:center"><div class="stat96" style="color:var(--paper);font-size:64px">1,316</div><div class="lb14" style="color:var(--paper);opacity:0.6">企业</div></div>
+        <div style="text-align:center"><div class="stat96" style="color:var(--lemon);font-size:64px">52</div><div class="lb14" style="color:var(--lemon);opacity:0.6">技术方向</div></div>
+      </div>
+      <div class="b20" style="color:var(--paper);opacity:0.6">2026年6月 · 数据来源：拉勾网公开招聘信息 · 仅供学术用途</div>
+    </div>
+  </div>
+  <div class="bm pk"></div>
+  <div class="pn pk">21 / 25</div>
+</section>
+
+<!-- 填充剩余页占位 -->
+
+<section class="slide">
+  <div class="frame">
+    <div class="p c12s s8r pad-xl reveal" style="grid-column:1/span 12;grid-row:1/span 8;display:flex;flex-direction:column;justify-content:center">
+      <div class="d88" style="color:var(--ink);margin-bottom:24px">附录：反爬对抗原理</div>
+      <div class="b20" style="color:var(--ink);line-height:1.6;">
+        <b>TLS 握手指纹 (ja3)</b>：Python requests 的 urllib3 和真实浏览器发出的 TLS 握手特征不同。WAF 通过比对已知浏览器 ja3 指纹库来识别非浏览器请求。<br><br>
+        <b>HTTP/2 帧特征</b>：requests 发出的 HTTP 请求帧头顺序、优先级权重与真实浏览器不同，构成另一个维度的指纹检测。<br><br>
+        <b>httpOnly Cookie</b>：document.cookie 只能获取非 httpOnly Cookie。JSESSIONID、user_trace_token 等关键 Cookie 被标记为 httpOnly，必须通过 Chrome CDP 协议或浏览器内部获取。<br><br>
+        <b>解决方案的核心逻辑</b>：不是让 Python "伪装成浏览器"，而是让 Python "控制一个真浏览器"。Selenium/Playwright 启动真实 Chrome 实例，在该实例内执行 JavaScript 调用 API——从服务器视角看，这就是一个正常的浏览器用户在浏览网页。
+      </div>
+    </div>
+  </div>
+  <div class="pn">22 / 25</div>
+</section>
+
+<section class="slide">
+  <div class="frame">
+    <div class="p c12s s8r pad-xl reveal" style="grid-column:1/span 12;grid-row:1/span 8;display:flex;flex-direction:column;justify-content:center">
+      <div class="d88" style="color:var(--ink);margin-bottom:24px">数据处理技术细节</div>
+      <div class="b20" style="color:var(--ink);line-height:1.55;">
+        <b>UTF-8-SIG 编码</b>：CSV 文件使用 BOM (Byte Order Mark) 头标记，确保在 Windows Excel 中直接打开时中文不会出现乱码。<br><br>
+        <b>日薪折算</b>：对于标注"200-300元/天"的实习/兼职岗位，按每月 22 个工作日折算为月薪进行统一比较。<br><br>
+        <b>样本过滤</b>：城市薪资排名中只纳入样本量 ≥ 5 的城市，避免单个高薪/低薪岗位造成统计偏差。<br><br>
+        <b>四分位数分析</b>：使用 Q1(25%)、中位数(50%)、Q3(75%) 替代单一的均值，更准确地反映薪资分布的真实形态——避免被少数极高薪水拉高的均值误导。
+      </div>
+    </div>
+  </div>
+  <div class="pn">23 / 25</div>
+</section>
+
+<section class="slide">
+  <div class="frame">
+    <div class="p c12s s8r pad-xl reveal" style="grid-column:1/span 12;grid-row:1/span 8;display:flex;flex-direction:column;justify-content:center">
+      <div class="d88" style="color:var(--ink);margin-bottom:24px">完整交付文件清单</div>
+      <div class="b20" style="color:var(--ink);font-family:var(--f-mono);font-size:18px;line-height:1.8">
+        python_hw/<br>
+        ├── crawler/ &nbsp;·&nbsp; config.py, python_spider.py, lagou_crawler.py<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;cdp_requests_crawler.py, login_manager.py, cookie_extractor.py<br>
+        ├── analysis/ &nbsp;·&nbsp; clean.py, analyze.py, word_freq.py<br>
+        ├── data/raw/ &nbsp;·&nbsp; lagou_real_2302条.csv<br>
+        ├── data/cleaned/ &nbsp;·&nbsp; all_jobs.csv, knowledge_base.csv<br>
+        ├── release/ &nbsp;·&nbsp; report.html (13 图表自包含)<br>
+        ├── demo/ &nbsp;·&nbsp; 离线展示文件夹<br>
+        ├── output/ &nbsp;·&nbsp; scraper_console.js, export_cookies_console.js<br>
+        ├── 展示PPT.pptx (Anthropic Brand 风格)<br>
+        └── 项目终期报告.md + 展示文稿.html
+      </div>
+    </div>
+  </div>
+  <div class="pn">24 / 25</div>
+</section>
+
+<section class="slide">
+  <div class="frame">
+    <div class="p pl c12s s8r pad-xl reveal" style="grid-column:1/span 12;grid-row:1/span 8;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
+      <div class="d132" style="color:var(--ink);margin-bottom:16px">谢谢</div>
+      <div class="d44" style="color:var(--ink);margin-bottom:40px;font-size:36px">欢迎提问与交流</div>
+      <div class="b20" style="color:var(--ink);margin-bottom:8px">拉勾网计算机岗位招聘数据分析系统</div>
+      <div class="lb14" style="color:var(--ink);opacity:0.5">PYTHON 程序设计 · 课程期末大实验 · 2026</div>
+    </div>
+  </div>
+  <div class="bm"></div>
+  <div class="pn pl">25 / 25</div>
+</section>
+
+</main>
+</div>
+
+<div class="nav-dots" id="navDots"></div>
+<div class="nav-info" id="navInfo">01 / 25</div>
+
+<script>
+/* ═══════════════════════════════════════════
+   SLIDE PRESENTATION CONTROLLER
+   ═══════════════════════════════════════════ */
+(function() {
+  var slides = document.querySelectorAll('.slide');
+  var stage = document.getElementById('stage');
+  var current = 0;
+  var total = slides.length;
+
+  // Build nav dots
+  var dotsContainer = document.getElementById('navDots');
+  for (var i = 0; i < total; i++) {
+    var dot = document.createElement('div');
+    dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('data-idx', i);
+    dot.addEventListener('click', function() { goTo(parseInt(this.getAttribute('data-idx'))); });
+    dotsContainer.appendChild(dot);
+  }
+
+  function scale() {
+    var f = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    var x = (window.innerWidth - 1920 * f) / 2;
+    var y = (window.innerHeight - 1080 * f) / 2;
+    stage.style.transform = 'translate(' + x + 'px, ' + y + 'px) scale(' + f + ')';
+  }
+  scale();
+  window.addEventListener('resize', scale);
+
+  function goTo(idx) {
+    current = Math.max(0, Math.min(idx, total - 1));
+    slides.forEach(function(s, i) {
+      var isActive = i === current;
+      s.classList.toggle('active', isActive);
+      s.classList.toggle('visible', isActive);
+    });
+    var dots = dotsContainer.querySelectorAll('.nav-dot');
+    dots.forEach(function(d, i) { d.classList.toggle('active', i === current); });
+    document.getElementById('navInfo').textContent =
+      ('0' + (current + 1)).slice(-2) + ' / ' + ('0' + total).slice(-2);
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+      e.preventDefault(); goTo(current + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      e.preventDefault(); goTo(current - 1);
+    } else if (e.key === 'Home') {
+      e.preventDefault(); goTo(0);
+    } else if (e.key === 'End') {
+      e.preventDefault(); goTo(total - 1);
+    }
+  });
+
+  var touchStartX = 0, touchStartY = 0;
+  document.addEventListener('touchstart', function(e) {
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  });
+  document.addEventListener('touchend', function(e) {
+    var dx = e.changedTouches[0].clientX - touchStartX;
+    var dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 50) {
+      goTo(current + (dx < 0 ? 1 : -1));
+    }
+  });
+
+  document.addEventListener('wheel', function(e) {
+    if (e.deltaY > 30) goTo(current + 1);
+    else if (e.deltaY < -30) goTo(current - 1);
+  }, { passive: true });
+
+  goTo(0);
+})();
+</script>
+</body>
+</html>
