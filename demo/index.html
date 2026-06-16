@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>计算机岗位招聘数据洞察 · 展示</title>
+<style>
+:root{--bg:#070d1a;--srf:#0d1528;--b:#162544;--a:#ffb800;--a2:#00d4ff;--a3:#26de81;--fg:#e2ecfe;--mu:#7d96b8;--mu2:#455a78}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:-apple-system,'Microsoft YaHei','PingFang SC',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+body::before{content:'';position:fixed;inset:0;background:linear-gradient(rgba(0,212,255,.012) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.012) 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
+canvas{position:fixed;inset:0;z-index:0;opacity:.4}
+.container{position:relative;z-index:1;text-align:center;padding:2rem}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 3px}
+.dot.g{background:var(--a3);box-shadow:0 0 10px var(--a3);animation:pulse 2.2s ease-in-out infinite}
+.dot.b{background:var(--a2);box-shadow:0 0 10px var(--a2);animation:pulse 2.5s ease-in-out infinite .3s}
+.dot.y{background:var(--a);box-shadow:0 0 10px var(--a);animation:pulse 2s ease-in-out infinite .6s}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.2}}
+h1{font-size:clamp(1.5rem,4vw,2.4rem);font-weight:800;margin-bottom:.5rem;background:linear-gradient(135deg,var(--a),var(--a2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.tag{display:inline-block;font-family:monospace;font-size:.7rem;letter-spacing:.12em;color:var(--a2);border:1px solid rgba(0,212,255,.2);padding:.2rem .8rem;margin-bottom:1.2rem;background:rgba(0,212,255,.04)}
+.stats{display:flex;gap:2rem;justify-content:center;margin:1.5rem 0;flex-wrap:wrap;font-family:monospace;font-size:.7rem;color:var(--mu);letter-spacing:.05em}
+.stats span b{color:var(--fg);font-size:.9rem;display:block;margin-bottom:.1rem}
+.btn{display:inline-block;padding:.8rem 2.2rem;font-size:.9rem;font-weight:600;text-decoration:none;border:1px solid var(--a);color:var(--a);letter-spacing:.04em;transition:all .3s;margin-top:1rem}
+.btn:hover{background:rgba(255,184,0,.1);box-shadow:0 0 24px rgba(255,184,0,.15);transform:translateY(-2px)}
+.ft{color:var(--mu2);font-size:.7rem;margin-top:2rem;font-family:monospace}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="container">
+  <div class="tag"><span class="dot g"></span><span class="dot b"></span><span class="dot y"></span> 拉勾网 · 2026年6月</div>
+  <h1>计算机岗位招聘<br>数据洞察报告</h1>
+  <div class="stats">
+    <span><b>1,810</b>真实岗位</span>
+    <span><b>84</b>座城市</span>
+    <span><b>1,316</b>家企业</span>
+    <span><b>52</b>个技术方向</span>
+  </div>
+  <a class="btn" href="report.html">打开数据分析报告</a>
+  <div class="ft"><p>Python 程序设计 · 课程期末大实验</p><p>双击 report.html 即可离线查看</p></div>
+</div>
+<script>
+(function(){var c=document.getElementById('c'),ctx=c.getContext('2d'),W,H,P=[],N=60;
+function R(){W=c.width=innerWidth;H=c.height=innerHeight}R();window.addEventListener('resize',R);
+for(var i=0;i<N;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.2+.15,vx:(Math.random()-.5)*.15,vy:(Math.random()-.5)*.15,t:Math.random()<.3?0:1});
+function D(){ctx.clearRect(0,0,W,H);for(var i=0;i<N;i++){var p=P[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);var cl=p.t?'rgba(0,212,255,0.07)':'rgba(255,184,0,0.05)';ctx.fillStyle=cl;ctx.fill();for(var j=i+1;j<N;j++){var dx=p.x-P[j].x,dy=p.y-P[j].y;if(Math.sqrt(dx*dx+dy*dy)<100){ctx.strokeStyle=p.t?'rgba(0,212,255,0.015)':'rgba(255,184,0,0.012)';ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(P[j].x,P[j].y);ctx.stroke()}}}requestAnimationFrame(D)}D()})();
+</script>
+</body>
+</html>
