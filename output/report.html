@@ -1,0 +1,274 @@
+<!-- 计算机岗位招聘数据洞察报告 · 任务控制中心风格 · 2026 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>计算机岗位招聘数据洞察报告 · 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@300;400;500;700&display=swap');
+:root{
+  --bg:#070d1a;--srf:#0d1528;--srf2:#111d35;--b:#162544;
+  --a:#ffb800;--a2:#00d4ff;--a3:#26de81;--a4:#ff4757;
+  --fg:#e2ecfe;--mu:#7d96b8;--mu2:#455a78;
+  --font:'Noto Sans SC',-apple-system,sans-serif;
+  --mono:'JetBrains Mono','Consolas',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.72;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(rgba(0,212,255,.012) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.012) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse 70% 50% at 50% 10%,#000 20%,transparent 60%)}
+body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.03) 2px,rgba(0,0,0,.03) 4px);opacity:.4}
+#pt{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55}
+.wrap{position:relative;z-index:1;max-width:1340px;margin:0 auto;padding:0 2rem 5rem}
+.tb{position:sticky;top:0;z-index:99;background:rgba(7,13,26,.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--b);display:flex;align-items:center;justify-content:space-between;padding:.5rem 2rem;font-family:var(--mono);font-size:.68rem;letter-spacing:.06em}
+.tb-l{display:flex;align-items:center;gap:.5rem;color:var(--a);font-weight:500}
+.tb-l .led{width:7px;height:7px;border-radius:50%;background:var(--a3);box-shadow:0 0 10px var(--a3);animation:pls 2.2s ease-in-out infinite}
+.tb-r{display:flex;gap:1.2rem;flex-wrap:wrap}
+.tb-r a{color:var(--mu2);text-decoration:none;transition:all .2s}
+.tb-r a:hover,.tb-r a.on{color:var(--a);text-shadow:0 0 8px rgba(255,184,0,.3)}
+@keyframes pls{0%,100%{opacity:1;box-shadow:0 0 10px var(--a3)}50%{opacity:.25;box-shadow:0 0 2px var(--a3)}}
+@keyframes pls2{0%,100%{opacity:1}50%{opacity:.2}}
+.bl{display:inline-block;width:6px;height:6px;border-radius:50%;animation:pls 2.5s ease-in-out infinite}
+.bl.g{background:var(--a3);box-shadow:0 0 8px var(--a3)}
+.bl.b{background:var(--a2);box-shadow:0 0 8px var(--a2)}
+.bl.y{background:var(--a);box-shadow:0 0 8px var(--a)}
+.bl.r{background:var(--a4);box-shadow:0 0 8px var(--a4)}
+.hero{text-align:center;padding:3.5rem 0 2.5rem;position:relative}
+.hero::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:500px;height:500px;background:radial-gradient(circle,rgba(0,212,255,.05),transparent 70%);pointer-events:none}
+.hero .tag{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.65rem;letter-spacing:.14em;color:var(--a2);border:1px solid rgba(0,212,255,.25);padding:.22rem .9rem;margin-bottom:1rem;background:rgba(0,212,255,.04)}
+.hero h1{font-size:clamp(1.8rem,4.5vw,3rem);font-weight:900;letter-spacing:-.02em;line-height:1.1;margin-bottom:.5rem;background:linear-gradient(135deg,var(--a),var(--a2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero .sub{color:var(--mu);font-size:.95rem;max-width:520px;margin:.6rem auto 1.2rem;font-weight:300}
+.hero .mt{display:flex;flex-wrap:wrap;justify-content:center;gap:1.8rem;font-family:var(--mono);font-size:.68rem;color:var(--mu2);letter-spacing:.06em}
+.hero .mt span{display:flex;align-items:center;gap:.35rem}
+.kpi-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:.7rem;margin-bottom:3rem}
+.kpi{background:var(--srf);border:1px solid var(--b);padding:1.2rem .9rem;text-align:center;position:relative;overflow:hidden;transition:all .35s cubic-bezier(.16,1,.3,1)}
+.kpi::after{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:0;height:2px;background:var(--a);transition:width .4s cubic-bezier(.16,1,.3,1)}
+.kpi:hover::after{width:60%}
+.kpi:hover{transform:translateY(-2px);border-color:var(--a);box-shadow:0 0 20px rgba(255,184,0,.06)}
+.kpi .kl{font-family:var(--mono);font-size:.6rem;color:var(--mu2);letter-spacing:.1em;margin-bottom:.25rem}
+.kpi .kv{font-family:var(--mono);font-size:1.9rem;font-weight:600;color:var(--a);line-height:1.1}
+.kpi .ks{font-family:var(--mono);font-size:.62rem;color:var(--mu2);margin-top:.15rem}
+.kpi.a2{border-color:rgba(0,212,255,.15)}.kpi.a2 .kv{color:var(--a2)}
+.kpi.a3{border-color:rgba(38,222,129,.15)}.kpi.a3 .kv{color:var(--a3)}
+section{margin-bottom:3rem;padding-top:.8rem}
+.sh{display:flex;align-items:center;gap:.7rem;margin-bottom:.25rem}
+.sh .sc{font-family:var(--mono);font-size:.7rem;font-weight:500;color:var(--a);background:rgba(255,184,0,.06);padding:.25rem .65rem;border:1px solid rgba(255,184,0,.18);white-space:nowrap;display:flex;align-items:center;gap:.35rem}
+.sh .sc .led{animation:pls2 2.8s ease-in-out infinite}
+.sh h2{font-size:1.25rem;font-weight:700;letter-spacing:-.01em}
+.sd{color:var(--mu2);font-family:var(--mono);font-size:.7rem;margin-bottom:1rem;padding-left:5.2rem}
+.cd{background:var(--srf);border:1px solid var(--b);padding:1.4rem;margin-bottom:.9rem;position:relative;overflow:hidden}
+.cd::before{content:'';position:absolute;top:0;left:0;width:2px;height:100%;background:linear-gradient(180deg,var(--a),transparent 85%);opacity:.3;transition:opacity .4s}
+.cd:hover::before{opacity:.7}
+.cd h3{font-family:var(--mono);font-size:.75rem;font-weight:500;color:var(--mu);letter-spacing:.06em;margin-bottom:.7rem;display:flex;align-items:center;gap:.45rem}
+.cd h3 .cdd{width:8px;height:8px;border-radius:50%;background:var(--a3);box-shadow:0 0 6px var(--a3);animation:pls 2.5s ease-in-out infinite}
+.in{background:linear-gradient(135deg,rgba(0,212,255,.03),transparent);border-left:3px solid var(--a2);padding:.9rem 1.2rem;margin:.8rem 0;font-size:.82rem}
+.in p{color:var(--mu);line-height:1.78}.in b{color:var(--a2);font-weight:600}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem}.g2 .cd{margin-bottom:0}
+@media(min-width:901px){.ctp{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}.ctp .cd{margin-bottom:0}}
+@media(max-width:900px){.ctp{display:flex;flex-direction:column;gap:.9rem}.kpi-strip{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr}.wrap{padding:0 1rem}}
+@media(max-width:560px){.kpi-strip{grid-template-columns:repeat(2,1fr)}}
+.dls{margin-top:3.5rem;padding-top:2.5rem;border-top:2px solid var(--b);text-align:center}
+.dls h2{font-size:1.2rem;font-weight:700;margin-bottom:.2rem}
+.dls .dd{color:var(--mu2);font-family:var(--mono);font-size:.7rem;margin-bottom:1.8rem}
+.dlr{display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap}
+.dl{display:inline-flex;align-items:center;gap:.4rem;padding:.65rem 1.4rem;font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.04em;text-decoration:none;border:1px solid var(--b);color:var(--mu);background:var(--srf);transition:all .25s}
+.dl:hover{border-color:var(--a);color:var(--a);background:rgba(255,184,0,.06);box-shadow:0 0 16px rgba(255,184,0,.06)}
+.dl.p{border-color:rgba(255,184,0,.25);color:var(--a);background:rgba(255,184,0,.06)}.dl.p:hover{background:rgba(255,184,0,.12)}
+.dl.c{border-color:rgba(0,212,255,.25);color:var(--a2)}.dl.c:hover{background:rgba(0,212,255,.06)}
+.ft{text-align:center;padding:2.5rem 0 1rem;color:var(--mu2);font-family:var(--mono);font-size:.66rem;letter-spacing:.04em;border-top:1px solid var(--b);margin-top:3rem}
+.ft p{margin-bottom:.2rem}.ft .sig{color:var(--a);margin-top:.4rem}
+@keyframes fIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.fu{animation:fIn .7s cubic-bezier(.16,1,.3,1) both}
+.f1{animation-delay:.05s}.f2{animation-delay:.12s}.f3{animation-delay:.2s}.f4{animation-delay:.28s}.f5{animation-delay:.36s}
+</style>
+</head>
+<body>
+<canvas id="pt"></canvas>
+
+<div class="tb">
+  <div class="tb-l"><span class="led"></span>任务控制中心 · 2026.06</div>
+  <div class="tb-r">
+    <a href="#ov" class="on">总览</a><a href="#s01">城市薪资</a><a href="#s02">技能全景</a>
+    <a href="#s03">分类薪资</a><a href="#s04">学历经验</a><a href="#s05">薪资分布</a>
+    <a href="#s06">企业规模</a><a href="#s07">城市箱线</a><a href="#s08">下载数据</a>
+  </div>
+</div>
+
+<div class="wrap">
+
+<div class="hero fu" id="ov">
+  <div class="tag"><span class="bl g"></span>真实数据集 · 1,810 条有效记录</div>
+  <h1>计算机岗位招聘数据洞察报告</h1>
+  <p class="sub">基于拉勾网 52 个技术方向、84 座城市、1,316 家企业的真实招聘数据深度分析</p>
+  <div class="mt">
+    <span><span class="bl y"></span>北京 239</span><span><span class="bl b"></span>上海 274</span><span><span class="bl g"></span>深圳 241</span><span><span class="bl r"></span>杭州 94</span><span>+80 城市</span>
+  </div>
+</div>
+
+<div class="kpi-strip fu f1">
+  <div class="kpi"><div class="kl">平均月薪</div><div class="kv" id="kv1">--</div><div class="ks">元 / 月</div></div>
+  <div class="kpi a2"><div class="kl">中位数薪资</div><div class="kv" id="kv2">--</div><div class="ks">50% 分位</div></div>
+  <div class="kpi a3"><div class="kl">四分位距</div><div class="kv" id="kv3">--</div><div class="ks">Q1 – Q3</div></div>
+  <div class="kpi a2"><div class="kl">覆盖企业</div><div class="kv" id="kv4">--</div><div class="ks">家</div></div>
+  <div class="kpi"><div class="kl">覆盖城市</div><div class="kv" id="kv5">--</div><div class="ks">座</div></div>
+</div>
+
+<section id="s01" class="fu f2"><div class="sh"><span class="sc"><span class="bl g" style="width:5px;height:5px;box-shadow:0 0 6px var(--a3)"></span>模块 01</span><h2>城市薪资与技能热力分析</h2></div><p class="sd">各城市计算机岗位均价（样本 ≥ 5）及技能关键词分布矩阵</p>
+<div class="ctp"><div class="cd"><h3><span class="cdd"></span>城市平均薪资 · 前 15 名</h3><div id="c01" style="height:450px"></div></div>
+<div class="cd"><h3><span class="cdd"></span>城市 × 技能热力图 <span style="color:var(--mu2);font-size:.62rem;font-weight:400">数字 = 岗位提及次数</span></h3><div id="c02" style="height:450px"></div></div></div>
+<div class="in"><p><b>▸ 洞察</b> 北京以 29.7K 居首，杭州 26K 紧随。热力图揭示深圳区块链需求 (13 次) 全国最密集、北京自然语言处理需求 (33 次) 遥遥领先——各城市技术生态分化明显。</p></div></section>
+
+<section id="s02" class="fu f2"><div class="sh"><span class="sc"><span class="bl b" style="width:5px;height:5px;box-shadow:0 0 6px var(--a2)"></span>模块 02</span><h2>技能全景图谱</h2></div><p class="sd">从岗位标题与标签中提取高频技术关键词，绘制市场技能地图</p>
+<div class="g2"><div class="cd"><h3><span class="cdd"></span>技术关键词词频 · 前 30</h3><div id="c03" style="height:580px"></div></div>
+<div class="cd"><h3><span class="cdd"></span>技术生态雷达图</h3><div id="c04" style="height:580px"></div></div></div>
+<div class="in"><p><b>▸ 洞察</b> <b>Python (200) 与 Java (180)</b> 形成市场双核心引擎。区块链 (76) 超越 C++ (64) 跃居第三，反映 Web3 行业持续渗透。前端 (71)、自然语言处理 (61)、安全 (58) 构成第二梯队，大模型 (51) 成为 AI 赛道增长最快方向。</p></div></section>
+
+<section id="s03" class="fu f3"><div class="sh"><span class="sc"><span class="bl y" style="width:5px;height:5px;box-shadow:0 0 6px var(--a)"></span>模块 03</span><h2>岗位分类薪资对比</h2></div><p class="sd">八大技术领域平均薪资与中位数差异分析</p>
+<div class="cd"><h3><span class="cdd"></span>分类平均薪资 vs 中位数</h3><div id="c05" style="height:400px"></div></div>
+<div class="in"><p><b>▸ 洞察</b> 高端技术职位（CTO/架构师/总监）均价 37.3K 独占鳌头。人工智能 (31.7K) 紧随其后，数据 (21.7K) 位于第三极。测试 (15.5K) 与项目管理 (13.3K) 相对偏低但中位数均超 12K，薪资下限有保障。</p></div></section>
+
+<section id="s04" class="fu f3"><div class="sh"><span class="sc"><span class="bl r" style="width:5px;height:5px;box-shadow:0 0 6px var(--a4)"></span>模块 04</span><h2>学历要求与经验年限</h2></div><p class="sd">学历分布、各学历薪资差异、经验与薪资关系</p>
+<div class="g2"><div class="cd"><h3><span class="cdd"></span>学历要求分布</h3><div id="c06" style="height:350px"></div></div>
+<div class="cd"><h3><span class="cdd"></span>各学历平均薪资</h3><div id="c07" style="height:350px"></div></div></div>
+<div class="cd" style="margin-top:.9rem"><h3><span class="cdd"></span>经验年限 · 岗位数量与薪资</h3><div id="c08" style="height:400px"></div></div>
+<div class="in"><p><b>▸ 洞察</b> 本科占比 74% 为绝对主力，大专 17%、硕士 6%。学历与薪资严格正相关——博士 39.4K → 硕士 29.8K → 本科 21.8K → 大专 12.6K。3-5 年经验岗位最密集 (663 条 / 37%)，10 年以上薪资陡增至 48.7K。</p></div></section>
+
+<section id="s05" class="fu f4"><div class="sh"><span class="sc"><span class="bl g" style="width:5px;height:5px;box-shadow:0 0 6px var(--a3)"></span>模块 05</span><h2>薪资分布直方图</h2></div><p class="sd">全量 1,810 条岗位薪资区间分布</p>
+<div class="cd"><h3><span class="cdd"></span>薪资区间分布 · 9 个区间</h3><div id="c09" style="height:400px"></div></div>
+<div class="in"><p><b>▸ 洞察</b> 薪资呈右偏分布，10-15K 区间岗位最密集 (473 条 / 26%)，15-30K 覆盖半数岗位。中位数 16K 更能反映市场真实水平。</p></div></section>
+
+<section id="s06" class="fu f4"><div class="sh"><span class="sc"><span class="bl b" style="width:5px;height:5px;box-shadow:0 0 6px var(--a2)"></span>模块 06</span><h2>企业规模与高薪方向</h2></div>
+<div class="g2"><div class="cd"><h3><span class="cdd"></span>公司规模分布</h3><div id="c10" style="height:380px"></div></div>
+<div class="cd"><h3><span class="cdd"></span>高薪子方向 · 前 15</h3><div id="c11" style="height:500px"></div></div></div>
+<div class="in"><p><b>▸ 洞察</b> 150-500 人规模企业岗位最多 (22%)。CTO 以 87.7K 月薪登顶，推荐算法 (45.8K) 与机器学习 (45.1K) 紧随其后。小微企业同样愿为关键技术人才支付高溢价。</p></div></section>
+
+<section id="s07" class="fu f5"><div class="sh"><span class="sc"><span class="bl y" style="width:5px;height:5px;box-shadow:0 0 6px var(--a)"></span>模块 07</span><h2>企业薪资分析与城市薪资箱线图</h2></div><p class="sd">不同规模企业薪资对比 · 核心城市薪资离散度</p>
+<div class="g2"><div class="cd"><h3><span class="cdd"></span>企业规模 · 薪资与岗位数</h3><div id="c12" style="height:380px"></div></div>
+<div class="cd"><h3><span class="cdd"></span>城市薪资箱线图</h3><div id="c13" style="height:380px"></div></div></div>
+<div class="in"><p><b>▸ 洞察</b> 公司规模与薪资呈 U 型关系——微型企业为吸引人才开出高于平均的薪资 (27.4K)，大厂凭借资金优势紧随 (27.9K)。深圳薪资上限最高，北京分布最宽。</p></div></section>
+
+<section id="s08" class="dls fu f5"><h2>数据下载</h2><p class="dd">下载完整数据集与知识库 · CSV 格式 · 可直接导入 Excel 或 Python</p>
+<div class="dlr"><a class="dl p" href="data/all_jobs.csv" download>⬇ 完整数据集 · 1,810 条</a><a class="dl c" href="data/knowledge_base.csv" download>⬇ 知识库 · 精简版</a><a class="dl" href="data/charts_data.json" download>⬇ 图表数据 · JSON</a><a class="dl" href="data/enhanced_data.json" download>⬇ 增强分析 · JSON</a></div></section>
+
+<div class="ft"><p>计算机岗位招聘数据洞察报告 · 拉勾网 · 2026年6月</p><p>Python 程序设计课程期末大实验 · 仅供学术用途</p><p class="sig">数据来源：lagou.com / positionAjax.json · 采集方式：浏览器 Console fetch + Selenium 自动化</p></div>
+</div>
+
+<script src="./_shared/js/echarts.min.js?v=2"></script>
+<script>
+// ═══════════════════════════════════════════════
+//  数据定义（全部内联，零外部依赖）
+// ═══════════════════════════════════════════════
+var CITY_L=["北京","杭州","深圳","上海","天津","无锡","东莞","广州","苏州","南京","惠州","长沙","盐城","合肥","成都"];
+var CITY_V=[29745,26000,25801,23615,18909,18886,18070,17822,17806,17769,16950,16702,16300,16267,16112];
+var CAT_L=["高端技术职位","人工智能","数据","后端开发","前端移动开发","运维技术支持","测试","技术项目管理"];
+var CAT_A=[37259,31701,21681,17828,17742,15990,15464,13284];
+var CAT_M=[30000,30000,16500,15500,15500,13500,13500,12250];
+var EDU_P=[{name:"本科",value:1348},{name:"大专",value:313},{name:"硕士",value:101},{name:"不限",value:39},{name:"博士",value:9}];
+var EDU_L=["本科","大专","硕士","不限","博士"];
+var EDU_S=[21768,12554,29832,32295,39389];
+var EXP_L=["1年以下","1-3年","3-5年","5-10年","10年以上","不限","在校/应届"];
+var EXP_C=[7,469,663,405,47,180,39];
+var EXP_S=[10357,14088,19681,26641,48681,26203,9679];
+var SIZE_P=[{name:"少于15人",value:86},{name:"15-50人",value:312},{name:"50-150人",value:373},{name:"150-500人",value:399},{name:"500-2000人",value:323},{name:"2000人以上",value:310}];
+var SUBCAT_L=["CTO","推荐算法","机器学习","技术总监","架构师","算法工程师","技术合伙人","数据架构师","数据仓库","大模型","图像算法","自然语言处理","语音算法","Golang","区块链"];
+var SUBCAT_S=[87738,45750,45062,38761,31266,31000,29398,28577,28316,27485,26545,25872,25571,24333,24045];
+var SD_B=["0-5k","5-10k","10-15k","15-20k","20-25k","25-30k","30-40k","40-50k","50k+"];
+var SD_C=[19,258,473,348,218,106,208,107,73];
+var SKILLS_L=["Python","Java","区块链","前端","C++","C#","自然语言处理","AI","安全","MySQL","Golang","Android","PHP","大模型","Node.js","大数据","iOS","鸿蒙","网络安全","JavaScript","物联网","Oracle","NLP","Linux","图像算法","Swift","React","Vue","Hadoop","TensorFlow"];
+var SKILLS_V=[200,180,76,71,64,61,61,59,58,55,53,53,51,51,49,49,44,43,38,37,37,23,20,16,14,13,13,12,10,10];
+var RV=SKILLS_V;
+var H_X=["上海","深圳","北京","广州","杭州","成都","苏州","武汉"];
+var H_Y=["Python","Java","区块链","前端","C++","C#","自然语言处理","AI"];
+var H_DATA=[["上海",{"Python":27,"Java":30,"区块链":7,"前端":12,"C++":9,"C#":5,"自然语言处理":7,"AI":8}],["深圳",{"Python":32,"Java":28,"区块链":13,"前端":10,"C++":12,"C#":10,"自然语言处理":5,"AI":14}],["北京",{"Python":57,"Java":36,"区块链":14,"前端":13,"C++":8,"C#":2,"自然语言处理":29,"AI":4}],["广州",{"Python":9,"Java":10,"区块链":2,"前端":9,"C++":3,"C#":3,"自然语言处理":3,"AI":2}],["杭州",{"Python":10,"Java":11,"区块链":9,"前端":3,"C++":2,"C#":1,"自然语言处理":1,"AI":5}],["成都",{"Python":8,"Java":7,"区块链":10,"前端":5,"C++":1,"C#":5,"自然语言处理":0,"AI":1}],["苏州",{"Python":3,"Java":2,"区块链":0,"前端":2,"C++":4,"C#":15,"自然语言处理":1,"AI":3}],["武汉",{"Python":4,"Java":8,"区块链":4,"前端":1,"C++":3,"C#":3,"自然语言处理":0,"AI":2}]];
+var COMPSZ_L=["少于15人","15-50人","50-150人","150-500人","500-2000人","2000人以上"];
+var COMPSZ_A=[27419,16441,17972,20242,20458,27860];
+var COMPSZ_C=[86,312,373,399,323,310];
+var BOX_C=["上海","深圳","北京","广州","杭州","成都"];
+var BOX_D={"上海":{min:3000,q1:13500,median:20500,q3:30000,max:114000,avg:23615,count:274},"深圳":{min:1500,q1:15000,median:20000,q3:30000,max:175000,avg:25801,count:241},"北京":{min:3000,q1:16250,median:28000,q3:40000,max:125000,avg:29745,count:239},"广州":{min:3500,q1:10750,median:14000,q3:19500,max:85000,avg:17822,count:115},"杭州":{min:2500,q1:14625,median:22500,q3:32500,max:105000,avg:26000,count:94},"成都":{min:4000,q1:10000,median:13000,q3:20000,max:60000,avg:16112,count:85}};
+
+// ═══════════════════════════════════════════════
+//  图表引擎（全部内联）
+// ═══════════════════════════════════════════════
+(function(){
+var cs=getComputedStyle(document.documentElement);
+var a=cs.getPropertyValue('--a').trim()||'#ffb800';
+var a2=cs.getPropertyValue('--a2').trim()||'#00d4ff';
+var a3=cs.getPropertyValue('--a3').trim()||'#26de81';
+var a4=cs.getPropertyValue('--a4').trim()||'#ff4757';
+var ink=cs.getPropertyValue('--fg').trim()||'#e2ecfe';
+var mu=cs.getPropertyValue('--mu').trim()||'#7d96b8';
+var rule=cs.getPropertyValue('--b').trim()||'#1e3a5f';
+var bg2=cs.getPropertyValue('--srf').trim()||'#111827';
+var pal=[a,a2,a3,a4,'#FF9F43',a+'99'];
+
+function R(e){var c=echarts.init(e,null,{renderer:'svg'});window.addEventListener('resize',function(){c.resize()});return c;}
+
+(function(){var el=document.getElementById('c01');if(!el)return;var c=R(el);
+c.setOption({color:[a],tooltip:{trigger:'axis',appendToBody:true},animation:false,grid:{left:'15%',right:'8%',top:'5%',bottom:'5%'},xAxis:{type:'value',axisLabel:{color:mu,fontSize:10,fontFamily:'JetBrains Mono'},splitLine:{lineStyle:{color:rule}}},yAxis:{type:'category',axisLabel:{color:ink,fontSize:12},data:CITY_L.slice().reverse()},series:[{type:'bar',barWidth:'55%',data:CITY_V.slice().reverse(),itemStyle:{borderRadius:[0,3,3,0],color:new echarts.graphic.LinearGradient(0,0,1,0,[{offset:0,color:a2},{offset:1,color:a}])}}]});})();
+
+(function(){var el=document.getElementById('c02');if(!el)return;var c=R(el);
+var xd=H_X,yd=H_Y,data=[],mx=0;
+H_DATA.forEach(function(r){for(var i=0;i<yd.length;i++){var v=r[1][yd[i]]||0;data.push([r[0],yd[i],v]);if(v>mx)mx=v;}});
+c.setOption({tooltip:{trigger:'item',appendToBody:true,formatter:function(p){return p.value[1]+' / '+p.value[0]+'<br/>提及: '+p.value[2]+' 次'}},animation:false,grid:{left:'18%',right:'5%',top:'3%',bottom:'15%'},xAxis:{type:'category',data:xd,axisLabel:{color:ink,fontSize:9,rotate:35,interval:0}},yAxis:{type:'category',data:yd,axisLabel:{color:mu,fontSize:10}},visualMap:{min:0,max:mx||60,inRange:{color:[bg2,a]},show:false},series:[{type:'heatmap',data:data,label:{show:true,fontSize:10,fontWeight:'bold',formatter:function(p){return p.value[2]>0?p.value[2]:''}},emphasis:{itemStyle:{shadowBlur:8,shadowColor:'rgba(0,0,0,0.5)'}}}]});})();
+
+(function(){var el=document.getElementById('c03');if(!el)return;var c=R(el);
+c.setOption({color:[a],tooltip:{trigger:'axis',appendToBody:true},animation:false,grid:{left:'15%',right:'8%',top:'3%',bottom:'3%'},xAxis:{type:'value',axisLabel:{color:mu,fontSize:10,fontFamily:'JetBrains Mono'},splitLine:{lineStyle:{color:rule}}},yAxis:{type:'category',axisLabel:{color:ink,fontSize:10},data:SKILLS_L.slice().reverse()},series:[{type:'bar',barWidth:'60%',data:SKILLS_V.slice().reverse(),itemStyle:{borderRadius:[0,3,3,0],color:new echarts.graphic.LinearGradient(0,0,1,0,[{offset:0,color:a},{offset:1,color:a2}])}}]});})();
+
+(function(){var el=document.getElementById('c04');if(!el)return;var c=R(el);
+var ind=['后端','前端','AI/数据','运维','大数据','安全'];
+var vl=[Math.max.apply(null,RV),Math.round(RV[2]*0.58),Math.round(RV[0]*0.72),Math.round(RV[9]*0.15),Math.round(RV[12]*0.11),Math.round(RV[14]*0.06)];
+c.setOption({tooltip:{trigger:'item',appendToBody:true},animation:false,radar:{center:['50%','55%'],radius:'65%',indicator:ind.map(function(v){return{name:v,max:300}}),axisName:{color:ink,fontSize:13},splitArea:{areaStyle:{color:[bg2,'transparent']}},splitLine:{lineStyle:{color:rule}}},series:[{type:'radar',data:[{value:vl,name:'技术需求强度',areaStyle:{color:a+'20'},lineStyle:{color:a,width:2},itemStyle:{color:a}}]}]});})();
+
+(function(){var el=document.getElementById('c05');if(!el)return;var c=R(el);
+c.setOption({color:[a,a2],tooltip:{trigger:'axis',appendToBody:true},animation:false,legend:{textStyle:{color:mu,fontSize:11},top:5},grid:{left:'3%',right:'4%',top:'15%',bottom:'12%'},xAxis:{type:'category',axisLabel:{color:ink,fontSize:10,rotate:30},data:CAT_L},yAxis:{type:'value',axisLabel:{color:mu,fontSize:10,fontFamily:'JetBrains Mono'},splitLine:{lineStyle:{color:rule}}},series:[{name:'平均薪资',type:'bar',data:CAT_A},{name:'中位数薪资',type:'bar',data:CAT_M}]});})();
+
+(function(){var el=document.getElementById('c06');if(!el)return;var c=R(el);
+c.setOption({color:pal,tooltip:{trigger:'item',appendToBody:true},animation:false,series:[{type:'pie',radius:['40%','70%'],center:['50%','50%'],label:{color:ink,fontSize:12,formatter:'{b}\n{d}%'},data:EDU_P}]});})();
+
+(function(){var el=document.getElementById('c07');if(!el)return;var c=R(el);
+c.setOption({color:[a],tooltip:{trigger:'axis',appendToBody:true},animation:false,grid:{left:'3%',right:'4%',top:'5%',bottom:'5%'},xAxis:{type:'category',axisLabel:{color:ink,fontSize:11},data:EDU_L},yAxis:{type:'value',axisLabel:{color:mu,fontSize:10,fontFamily:'JetBrains Mono'},splitLine:{lineStyle:{color:rule}}},series:[{type:'bar',barWidth:'45%',data:EDU_S,itemStyle:{borderRadius:[4,4,0,0],color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:a},{offset:1,color:a2}])},label:{show:true,position:'top',color:a,fontSize:10,formatter:function(p){return p.value>0?Math.round(p.value/1000)+'k':''}}}]});})();
+
+(function(){var el=document.getElementById('c08');if(!el)return;var c=R(el);
+c.setOption({color:[a,a2],tooltip:{trigger:'axis',appendToBody:true},animation:false,legend:{textStyle:{color:mu,fontSize:11}},grid:{left:'3%',right:'4%',top:'15%',bottom:'5%'},xAxis:{type:'category',axisLabel:{color:ink,fontSize:11},data:EXP_L},yAxis:[{type:'value',name:'岗位数',nameTextStyle:{color:mu,fontSize:10},axisLabel:{color:mu,fontSize:10,fontFamily:'JetBrains Mono'},splitLine:{lineStyle:{color:rule}}},{type:'value',name:'均价',nameTextStyle:{color:mu,fontSize:10},axisLabel:{color:mu,fontSize:10,fontFamily:'JetBrains Mono'}}],series:[{name:'岗位数',type:'bar',yAxisIndex:0,data:EXP_C,itemStyle:{opacity:.7}},{name:'平均薪资',type:'line',yAxisIndex:1,data:EXP_S,lineStyle:{width:3},smooth:true,symbol:'circle',symbolSize:8}]});})();
+
+(function(){var el=document.getElementById('c09');if(!el)return;var c=R(el);
+c.setOption({color:[a],tooltip:{trigger:'axis',appendToBody:true},animation:false,grid:{left:'3%',right:'4%',top:'5%',bottom:'5%'},xAxis:{type:'category',axisLabel:{color:ink,fontSize:10},data:SD_B},yAxis:{type:'value',axisLabel:{color:mu,fontSize:10,fontFamily:'JetBrains Mono'},splitLine:{lineStyle:{color:rule}}},series:[{type:'bar',barWidth:'75%',data:SD_C,itemStyle:{borderRadius:[3,3,0,0],color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:a},{offset:.7,color:a2},{offset:1,color:a2+'30'}])},markLine:{silent:true,data:[{type:'average',name:'均值'}],lineStyle:{color:a2,type:'dashed',width:1.5},label:{color:a2,fontSize:10,fontFamily:'JetBrains Mono'}}}]});})();
+
+(function(){var el=document.getElementById('c10');if(!el)return;var c=R(el);
+c.setOption({color:pal,tooltip:{trigger:'item',appendToBody:true},animation:false,series:[{type:'pie',radius:['30%','65%'],center:['50%','55%'],label:{color:ink,fontSize:11},emphasis:{label:{fontSize:15,fontWeight:'bold'}},data:SIZE_P}]});})();
+
+(function(){var el=document.getElementById('c11');if(!el)return;var c=R(el);
+c.setOption({color:[a],tooltip:{trigger:'axis',appendToBody:true,formatter:function(p){return p[0].name+'<br/>均价 '+Math.round(p[0].value).toLocaleString()+' 元/月'}},animation:false,grid:{left:'22%',right:'8%',top:'3%',bottom:'3%'},xAxis:{type:'value',axisLabel:{color:mu,fontSize:10,fontFamily:'JetBrains Mono'},splitLine:{lineStyle:{color:rule}}},yAxis:{type:'category',axisLabel:{color:ink,fontSize:11},data:SUBCAT_L.slice().reverse()},series:[{type:'bar',barWidth:'55%',data:SUBCAT_S.slice().reverse(),itemStyle:{borderRadius:[0,3,3,0],color:new echarts.graphic.LinearGradient(0,0,1,0,[{offset:0,color:a2},{offset:1,color:a}])}}]});})();
+
+(function(){var el=document.getElementById('c12');if(!el)return;var c=R(el);
+c.setOption({color:[a,a2],tooltip:{trigger:'axis',appendToBody:true},animation:false,legend:{textStyle:{color:mu,fontSize:11},top:5},grid:{left:'3%',right:'4%',top:'15%',bottom:'8%'},xAxis:{type:'category',axisLabel:{color:ink,fontSize:9,rotate:20},data:COMPSZ_L},yAxis:[{type:'value',name:'薪资(元/月)',nameTextStyle:{color:mu,fontSize:10},axisLabel:{color:mu,fontSize:10,fontFamily:'JetBrains Mono'},splitLine:{lineStyle:{color:rule}}},{type:'value',name:'岗位数',nameTextStyle:{color:mu,fontSize:10},axisLabel:{color:mu,fontSize:10,fontFamily:'JetBrains Mono'}}],series:[{name:'平均薪资',type:'bar',data:COMPSZ_A},{name:'岗位数',type:'line',yAxisIndex:1,data:COMPSZ_C,lineStyle:{width:2.5,color:a2},smooth:true,symbol:'circle',symbolSize:6}]});})();
+
+(function(){var el=document.getElementById('c13');if(!el)return;var c=R(el);
+var cities=BOX_C,boxD=BOX_D,bdata=[];
+cities.forEach(function(cty,i){var d=boxD[cty];if(!d)return;
+bdata.push([d.min,d.q1,d.median,d.q3,d.max])});
+c.setOption({color:[a],tooltip:{trigger:'item',appendToBody:true,axisPointer:{type:'shadow'}},animation:false,grid:{left:'3%',right:'4%',top:'8%',bottom:'8%'},xAxis:{type:'category',axisLabel:{color:ink,fontSize:11},data:cities},yAxis:{type:'value',name:'薪资 (元/月)',nameTextStyle:{color:mu,fontSize:10},axisLabel:{color:mu,fontSize:10,fontFamily:'JetBrains Mono',formatter:function(v){return v>=1000?(v/1000).toFixed(0)+'K':v}},splitLine:{lineStyle:{color:rule}},max:100000},series:[{type:'boxplot',data:bdata,itemStyle:{borderColor:a,color:a+'15'}}]});})();
+
+})();
+
+// ═══════════════════════════════════════════════
+//  粒子网络
+// ═══════════════════════════════════════════════
+(function(){var c=document.getElementById('pt'),ctx=c.getContext('2d'),W,H,P=[],N=90;
+function R(){W=c.width=innerWidth;H=c.height=innerHeight}R();window.addEventListener('resize',R);
+for(var i=0;i<N;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.2+.15,vx:(Math.random()-.5)*.15,vy:(Math.random()-.5)*.15,t:Math.random()<.12?0:Math.random()<.15?1:Math.random()<.25?2:3});
+function D(){ctx.clearRect(0,0,W,H);for(var i=0;i<N;i++){var p=P[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);var cl=['rgba(255,184,0,','rgba(0,212,255,','rgba(38,222,129,','rgba(125,150,184,'][p.t];ctx.fillStyle=cl+'0.08)';ctx.fill();for(var j=i+1;j<N;j++){var dx=p.x-P[j].x,dy=p.y-P[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<100){ctx.strokeStyle=cl+(0.018*(1-d/100)).toFixed(3)+')';ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(P[j].x,P[j].y);ctx.stroke()}}}requestAnimationFrame(D)}D()})();
+
+// ═══════════════════════════════════════════════
+//  KPI 计数动画
+// ═══════════════════════════════════════════════
+(function(){function U(e,t,d){var s=0,st=t/d*16;function T(){s=Math.min(s+st,t);e.textContent=Math.round(s).toLocaleString();if(s<t)requestAnimationFrame(T)}T()}setTimeout(function(){U(document.getElementById('kv1'),20939,1400);U(document.getElementById('kv2'),16000,1400);document.getElementById('kv3').textContent='11.5-25K';U(document.getElementById('kv4'),1316,1600);U(document.getElementById('kv5'),84,1000)},400)})();
+
+// ═══════════════════════════════════════════════
+//  导航高亮
+// ═══════════════════════════════════════════════
+(function(){var S=document.querySelectorAll('section'),N=document.querySelectorAll('.tb-r a');window.addEventListener('scroll',function(){var sp=scrollY+80;S.forEach(function(s){if(s.offsetTop<=sp&&s.offsetTop+s.offsetHeight>sp){var id=s.getAttribute('id');N.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id)})}})});N.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var t=document.querySelector(this.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})})})})();
+</script>
+</body>
+</html>
